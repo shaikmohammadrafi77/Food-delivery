@@ -57,16 +57,16 @@ describe("GET /api/restaurants cuisine filter", () => {
 
   it("does not cut the full list short", async () => {
     expect(RESTAURANT_LIST_LIMIT).toBeGreaterThanOrEqual(50);
-    expect((await get("")).count).toBeGreaterThanOrEqual(27);
+    expect((await get("")).count).toBe(28);
   });
 
   it("still returns every Indian restaurant and nothing else", async () => {
     const body = await get("?cuisine=indian");
-    expect(body.count).toBe(2);
+    expect(body.count).toBe(3);
     expect(new Set(body.restaurants.map((restaurant) => restaurant.cuisine))).toEqual(
       new Set(["Indian"]),
     );
-    expect(names(body)).toEqual(["Romantic Family Restaurant", "Saffron House"]);
+    expect(names(body)).toEqual(["Romantic Family Restaurant", "Ruchi Restaurant", "Saffron House"]);
   });
 
   it("charges delivery in whole paise", async () => {
@@ -89,18 +89,18 @@ describe("GET /api/restaurants city filter", () => {
   });
 
   const KALIKIRI_ANDHRA = [
-    "Chicken Hub",
+    "Dharani Hotel",
     "Dreams Family Restaurant",
-    "Five Star Chicken",
     "Swagath Multicuisine Restaurant A/C",
+    "TFC Fried Chicken",
   ];
-  const KALIKIRI = [...KALIKIRI_ANDHRA, "Romantic Family Restaurant"].sort();
+  const KALIKIRI = [...KALIKIRI_ANDHRA, "Romantic Family Restaurant", "Ruchi Restaurant"].sort();
 
   it("returns only the Kalikiri restaurants for cuisine=Andhra&city=Kalikiri", async () => {
     expect(names(await get("?cuisine=Andhra&city=Kalikiri"))).toEqual(KALIKIRI_ANDHRA);
   });
 
-  it("returns all five Kalikiri restaurants for city=Kalikiri", async () => {
+  it("returns all six Kalikiri restaurants for city=Kalikiri", async () => {
     expect(names(await get("?city=Kalikiri"))).toEqual(KALIKIRI);
   });
 
@@ -134,32 +134,28 @@ describe("Kalikiri restaurants", () => {
     return data ?? [];
   }
 
-  it("lists Chicken Hub and Swagath (verified) and Five Star Chicken (unverified) under Andhra", async () => {
-    // The list does not hide unverified restaurants: Five Star Chicken is included and flagged instead.
-    const body = await get("?cuisine=Andhra");
-    expect(names(body)).toEqual(
-      expect.arrayContaining([
-        "Chicken Hub",
-        "Five Star Chicken",
-        "Swagath Multicuisine Restaurant A/C",
-        "Godavari Ruchulu",
-      ]),
-    );
+  const UNVERIFIED = [
+    "Dharani Hotel",
+    "Dreams Family Restaurant",
+    "Romantic Family Restaurant",
+    "Ruchi Restaurant",
+    "TFC Fried Chicken",
+  ];
+
+  it("lists Swagath as verified and the other five Kalikiri restaurants as unverified", async () => {
+    // The list does not hide unverified restaurants: they are included and flagged instead.
     const flags = Object.fromEntries(
       (await kalikiri()).map((restaurant) => [restaurant.name, restaurant.is_verified]),
     );
     expect(flags).toEqual({
-      "Chicken Hub": true,
-      "Dreams Family Restaurant": false,
-      "Five Star Chicken": false,
-      "Romantic Family Restaurant": false,
+      ...Object.fromEntries(UNVERIFIED.map((name) => [name, false])),
       "Swagath Multicuisine Restaurant A/C": true,
     });
   });
 
-  it("adds the two unverified family restaurants without a menu", async () => {
+  it("gives the five unverified restaurants no menu", async () => {
     const rows = await kalikiri();
-    for (const name of ["Romantic Family Restaurant", "Dreams Family Restaurant"])
+    for (const name of UNVERIFIED)
       expect(rows.find((row) => row.name === name)?.menu_items, name).toEqual([]);
   });
 
@@ -178,9 +174,20 @@ describe("Kalikiri restaurants", () => {
     expect(swagath?.menu_items).toHaveLength(19);
   });
 
-  it("hides the restaurants without published prices", async () => {
-    const shown = names(await get("?cuisine=Andhra"));
-    for (const hidden of ["FFC", "TFC", "KFC", "Sana Fried Chicken"])
+  it("does not list the removed or skipped restaurants", async () => {
+    const shown = names(await get(""));
+    for (const hidden of [
+      "Chicken Hub",
+      "Five Star Chicken",
+      "FFC",
+      "TFC",
+      "KFC",
+      "Sana Fried Chicken",
+      "Lickees",
+      "Chai Club",
+      "Hotel Nandini",
+      "Bismillah Tiffin Center",
+    ])
       expect(shown).not.toContain(hidden);
   });
 
@@ -195,21 +202,6 @@ describe("Kalikiri restaurants", () => {
     expect(await price("Swagath Multicuisine Restaurant A/C", "Tandoori Chicken (full)")).toEqual([
       48000,
     ]);
-  });
-
-  it("prices Chicken Hub's Hot & Crispy Combo at 24900 paise", async () => {
-    expect(await price("Chicken Hub", "Hot & Crispy Chicken (2 pcs) Combo")).toEqual([24900]);
-  });
-
-  it("replaces the earlier Chicken Tikka Roll and Hot Wings prices instead of duplicating them", async () => {
-    expect(await price("Chicken Hub", "Chicken Tikka Roll")).toEqual([12000]);
-    expect(await price("Chicken Hub", "Hot Wings (7 pcs)")).toEqual([19900]);
-  });
-
-  it("tags Chicken Hub's Piler prices as regional references, not menu prices", async () => {
-    const hub = (await kalikiri()).find((restaurant) => restaurant.name === "Chicken Hub");
-    const sources = new Set(hub?.menu_items.map((item) => item.price_source));
-    expect(sources).toEqual(new Set(["regional_reference", "estimate"]));
   });
 
   it("tags Swagath's range midpoints as estimates and its fixed prices as menu prices", async () => {
@@ -233,11 +225,11 @@ describe("Kalikiri restaurants", () => {
 
   it("keeps every Kalikiri price between 4500 and 60000 paise, with its source recorded", async () => {
     const items = (await kalikiri()).flatMap((restaurant) => restaurant.menu_items);
-    expect(items.length).toBeGreaterThanOrEqual(44);
+    expect(items).toHaveLength(19);
     for (const item of items) {
       expect(item.price_paise).toBeGreaterThanOrEqual(KALIKIRI_MIN_PRICE_PAISE);
       expect(item.price_paise).toBeLessThanOrEqual(KALIKIRI_MAX_PRICE_PAISE);
-      expect(["menu", "regional_reference", "estimate", "review"]).toContain(item.price_source);
+      expect(["menu", "estimate"]).toContain(item.price_source);
     }
   });
 
@@ -249,15 +241,10 @@ describe("Kalikiri restaurants", () => {
     }
     const veg = [...new Set(items.filter((item) => item.is_veg).map((item) => item.name))].sort();
     expect(veg).toEqual([
-      "Aloo Roll",
-      "Cheese Roll",
       "Ghee Rice",
       "Gobi Rice",
       "Jeera Rice",
-      "Masala Fries",
-      "Paneer Roll",
       "Veg Fried Rice",
-      "Veg Roll",
     ]);
   });
 });
