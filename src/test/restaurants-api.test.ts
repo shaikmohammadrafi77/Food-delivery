@@ -82,6 +82,32 @@ describe("GET /api/restaurants cuisine filter", () => {
 const KALIKIRI_MIN_PRICE_PAISE = 4500;
 const KALIKIRI_MAX_PRICE_PAISE = 60000;
 
+describe("GET /api/restaurants city filter", () => {
+  beforeAll(() => {
+    process.env["SUPABASE_URL"] ??= import.meta.env["VITE_SUPABASE_URL"];
+    process.env["SUPABASE_PUBLISHABLE_KEY"] ??= import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  });
+
+  const KALIKIRI = ["Chicken Hub", "Five Star Chicken", "Swagath Multicuisine Restaurant A/C"];
+
+  it("returns only the Kalikiri restaurants for cuisine=Andhra&city=Kalikiri", async () => {
+    expect(names(await get("?cuisine=Andhra&city=Kalikiri"))).toEqual(KALIKIRI);
+  });
+
+  it("ignores the casing of the city", async () => {
+    expect(names(await get("?city=kalikiri"))).toEqual(KALIKIRI);
+  });
+
+  it("works together with the cuisine filter", async () => {
+    expect((await get("?cuisine=Karnataka&city=Kalikiri")).count).toBe(0);
+  });
+
+  it("shows every city when no city is given", async () => {
+    const all = names(await get("?cuisine=Andhra"));
+    expect(all).toEqual(expect.arrayContaining([...KALIKIRI, "Godavari Ruchulu"]));
+  });
+});
+
 describe("Kalikiri restaurants", () => {
   const priceClient = () => {
     process.env["SUPABASE_URL"] ??= import.meta.env["VITE_SUPABASE_URL"];
@@ -127,11 +153,15 @@ describe("Kalikiri restaurants", () => {
 
   const price = async (restaurantName: string, itemName: string) => {
     const restaurant = (await kalikiri()).find((row) => row.name === restaurantName);
-    return restaurant?.menu_items.filter((item) => item.name === itemName).map((item) => item.price_paise);
+    return restaurant?.menu_items
+      .filter((item) => item.name === itemName)
+      .map((item) => item.price_paise);
   };
 
   it("prices Swagath's Tandoori Chicken (full) at 48000 paise", async () => {
-    expect(await price("Swagath Multicuisine Restaurant A/C", "Tandoori Chicken (full)")).toEqual([48000]);
+    expect(await price("Swagath Multicuisine Restaurant A/C", "Tandoori Chicken (full)")).toEqual([
+      48000,
+    ]);
   });
 
   it("prices Chicken Hub's Hot & Crispy Combo at 24900 paise", async () => {
@@ -149,6 +179,25 @@ describe("Kalikiri restaurants", () => {
     expect(sources).toEqual(new Set(["regional_reference", "estimate"]));
   });
 
+  it("tags Swagath's range midpoints as estimates and its fixed prices as menu prices", async () => {
+    const swagath = (await kalikiri()).find(
+      (row) => row.name === "Swagath Multicuisine Restaurant A/C",
+    );
+    const source = (name: string) =>
+      swagath?.menu_items.find((item) => item.name === name)?.price_source;
+    for (const name of [
+      "Egg 65",
+      "Egg Chilli",
+      "Egg Manchurian",
+      "Chicken Tikka",
+      "Chicken Malai Tikka",
+      "Chicken Reshmi Tikka",
+    ])
+      expect(source(name), name).toBe("estimate");
+    expect(source("Tandoori Chicken (full)")).toBe("menu");
+    expect(source("Veg Fried Rice")).toBe("menu");
+  });
+
   it("keeps every Kalikiri price between 4500 and 60000 paise, with its source recorded", async () => {
     const items = (await kalikiri()).flatMap((restaurant) => restaurant.menu_items);
     expect(items.length).toBeGreaterThanOrEqual(44);
@@ -162,7 +211,8 @@ describe("Kalikiri restaurants", () => {
   it("marks every chicken and egg dish as non-veg", async () => {
     const items = (await kalikiri()).flatMap((restaurant) => restaurant.menu_items);
     for (const item of items) {
-      if (/chicken|egg|kabab|wings|bucket|krisper|tikka/i.test(item.name)) expect(item.is_veg, item.name).toBe(false);
+      if (/chicken|egg|kabab|wings|bucket|krisper|tikka/i.test(item.name))
+        expect(item.is_veg, item.name).toBe(false);
     }
     const veg = [...new Set(items.filter((item) => item.is_veg).map((item) => item.name))].sort();
     expect(veg).toEqual([

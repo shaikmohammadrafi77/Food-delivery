@@ -28,7 +28,14 @@ const RESTAURANT_COLUMNS =
 /** Upper bound on one restaurant list response; well above the catalogue size so no cuisine is cut short. */
 export const RESTAURANT_LIST_LIMIT = 200;
 
-export async function fetchRestaurants(filters: { q: string; cuisine: string }) {
+export interface RestaurantFilters {
+  q: string;
+  cuisine: string;
+  /** Area the restaurant is in (location_area), such as "Kalikiri"; empty for every area. */
+  city: string;
+}
+
+export async function fetchRestaurants(filters: RestaurantFilters) {
   const supabase = createPublicClient();
   let query = supabase
     .from("restaurants")
@@ -39,18 +46,24 @@ export async function fetchRestaurants(filters: { q: string; cuisine: string }) 
   // Case-insensitive exact match: "indian", "Indian" and "INDIAN" all find the same restaurants.
   const cuisine = cuisineMatchPattern(filters.cuisine);
   if (cuisine) query = query.ilike("cuisine", cuisine);
+  // Same rule for the city: "kalikiri" and "Kalikiri" show the same restaurants.
+  const city = cuisineMatchPattern(filters.city);
+  if (city) query = query.ilike("location_area", city);
   const term = filters.q.replace(/[%_\\]/g, "").trim();
   if (term) query = query.ilike("name", `%${term}%`);
 
   const [list, cuisines] = await Promise.all([
     query,
-    supabase.from("restaurants").select("cuisine").eq("is_active", true).limit(1000),
+    supabase.from("restaurants").select("cuisine, location_area").eq("is_active", true).limit(1000),
   ]);
   if (list.error) throw new Error("Could not load restaurants");
   if (cuisines.error) throw new Error("Could not load restaurants");
   return {
     restaurants: list.data,
     cuisines: [...new Set(cuisines.data.map((row) => row.cuisine))].sort(),
+    cities: [
+      ...new Set(cuisines.data.flatMap((row) => (row.location_area ? [row.location_area] : []))),
+    ].sort(),
   };
 }
 
@@ -77,16 +90,17 @@ export async function fetchRestaurant(id: string) {
   return { restaurant: restaurant.data, items: items.data };
 }
 
-/** JSON list of restaurants for GET /api/restaurants?cuisine=&q= (public, read-only catalog data). */
+/** JSON list of restaurants for GET /api/restaurants?cuisine=&city=&q= (public, read-only catalog data). */
 export async function restaurantsApiResponse(request: Request): Promise<Response> {
   const params = new URL(request.url).searchParams;
   const cuisine = params.get("cuisine") ?? "";
   const q = params.get("q") ?? "";
-  if (cuisine.length > 40 || q.length > 80) {
-    return Response.json({ error: "cuisine or q is too long" }, { status: 400 });
+  const city = params.get("city") ?? "";
+  if (cuisine.length > 40 || q.length > 80 || city.length > 80) {
+    return Response.json({ error: "cuisine, city or q is too long" }, { status: 400 });
   }
   try {
-    const { restaurants } = await fetchRestaurants({ q, cuisine });
+    const { restaurants } = await fetchRestaurants({ q, cuisine, city });
     return Response.json({ count: restaurants.length, restaurants });
   } catch {
     return Response.json({ error: "Could not load restaurants" }, { status: 500 });

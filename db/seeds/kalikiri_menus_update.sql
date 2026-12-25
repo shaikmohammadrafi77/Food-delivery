@@ -67,24 +67,24 @@ insert into public.menu_items (restaurant_id, name, description, category, price
   ('11111111-0000-4000-8000-000000000035', 'Jeera Rice', 'Basmati rice tempered with cumin.', 'Rice', 6000, 'menu', true, 1),
   -- source: menu (Rs 60)
   ('11111111-0000-4000-8000-000000000035', 'Ghee Rice', 'Fragrant rice cooked in ghee with whole spices.', 'Rice', 6000, 'menu', true, 1),
-  -- source: menu (midpoint of the published Rs 160-170)
-  ('11111111-0000-4000-8000-000000000035', 'Egg 65', 'Fried egg pieces tossed with chilli and curry leaves.', 'Starter', 16500, 'menu', false, 3),
-  -- source: menu (midpoint of the published Rs 160-170)
-  ('11111111-0000-4000-8000-000000000035', 'Egg Chilli', 'Boiled eggs fried and tossed in chilli sauce.', 'Starter', 16500, 'menu', false, 3),
-  -- source: menu (midpoint of the published Rs 160-170)
-  ('11111111-0000-4000-8000-000000000035', 'Egg Manchurian', 'Egg fritters in a tangy Manchurian sauce.', 'Starter', 16500, 'menu', false, 2),
+  -- source: estimate (midpoint of the published Rs 160-170 range)
+  ('11111111-0000-4000-8000-000000000035', 'Egg 65', 'Fried egg pieces tossed with chilli and curry leaves.', 'Starter', 16500, 'estimate', false, 3),
+  -- source: estimate (midpoint of the published Rs 160-170 range)
+  ('11111111-0000-4000-8000-000000000035', 'Egg Chilli', 'Boiled eggs fried and tossed in chilli sauce.', 'Starter', 16500, 'estimate', false, 3),
+  -- source: estimate (midpoint of the published Rs 160-170 range)
+  ('11111111-0000-4000-8000-000000000035', 'Egg Manchurian', 'Egg fritters in a tangy Manchurian sauce.', 'Starter', 16500, 'estimate', false, 2),
   -- source: menu (Rs 180)
   ('11111111-0000-4000-8000-000000000035', 'Seekh Kabab (half)', 'Minced chicken skewers grilled in the tandoor.', 'Starter', 18000, 'menu', false, 2),
   -- source: menu (Rs 180)
   ('11111111-0000-4000-8000-000000000035', 'Tangdi Kabab (half)', 'Chicken drumsticks marinated and roasted in the tandoor.', 'Starter', 18000, 'menu', false, 2),
   -- source: menu (Rs 180)
   ('11111111-0000-4000-8000-000000000035', 'Kalmi Kabab (half)', 'Creamy marinated chicken legs from the tandoor.', 'Starter', 18000, 'menu', false, 2),
-  -- source: menu (midpoint of the published Rs 200-240)
-  ('11111111-0000-4000-8000-000000000035', 'Chicken Tikka', 'Boneless chicken in spiced yoghurt, char-grilled.', 'Starter', 22000, 'menu', false, 2),
-  -- source: menu (midpoint of the published Rs 200-240)
-  ('11111111-0000-4000-8000-000000000035', 'Chicken Malai Tikka', 'Boneless chicken in a mild cream and cashew marinade.', 'Starter', 22000, 'menu', false, 1),
-  -- source: menu (midpoint of the published Rs 200-240)
-  ('11111111-0000-4000-8000-000000000035', 'Chicken Reshmi Tikka', 'Silky boneless chicken kabab with cream and herbs.', 'Starter', 22000, 'menu', false, 1),
+  -- source: estimate (midpoint of the published Rs 200-240 range)
+  ('11111111-0000-4000-8000-000000000035', 'Chicken Tikka', 'Boneless chicken in spiced yoghurt, char-grilled.', 'Starter', 22000, 'estimate', false, 2),
+  -- source: estimate (midpoint of the published Rs 200-240 range)
+  ('11111111-0000-4000-8000-000000000035', 'Chicken Malai Tikka', 'Boneless chicken in a mild cream and cashew marinade.', 'Starter', 22000, 'estimate', false, 1),
+  -- source: estimate (midpoint of the published Rs 200-240 range)
+  ('11111111-0000-4000-8000-000000000035', 'Chicken Reshmi Tikka', 'Silky boneless chicken kabab with cream and herbs.', 'Starter', 22000, 'estimate', false, 1),
   -- source: menu (Rs 200)
   ('11111111-0000-4000-8000-000000000035', 'Hyderabadi Chicken Dum Biryani', 'Slow-cooked basmati and chicken with saffron and mint.', 'Rice', 20000, 'menu', false, 2),
   -- source: menu (Rs 250)

@@ -2,9 +2,9 @@ import { queryOptions } from "@tanstack/react-query";
 
 import { getRestaurant, listRestaurants } from "./catalog.functions";
 
-export const restaurantsQuery = (filters: { q: string; cuisine: string }) =>
+export const restaurantsQuery = (filters: { q: string; cuisine: string; city: string }) =>
   queryOptions({
-    queryKey: ["restaurants", filters.q, filters.cuisine],
+    queryKey: ["restaurants", filters.q, filters.cuisine, filters.city],
     queryFn: () => listRestaurants({ data: filters }),
     staleTime: 30_000,
   });

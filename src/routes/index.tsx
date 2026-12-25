@@ -16,11 +16,16 @@ import { cn } from "@/lib/utils";
 const searchSchema = z.object({
   q: z.string().optional().catch(undefined),
   cuisine: z.string().optional().catch(undefined),
+  city: z.string().optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/")({
   validateSearch: searchSchema,
-  loaderDeps: ({ search }) => ({ q: search.q ?? "", cuisine: search.cuisine ?? "" }),
+  loaderDeps: ({ search }) => ({
+    q: search.q ?? "",
+    cuisine: search.cuisine ?? "",
+    city: search.city ?? "",
+  }),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(restaurantsQuery(deps)),
   head: () => ({
     meta: [
@@ -71,7 +76,8 @@ function Index() {
   const navigate = Route.useNavigate();
   const q = search.q ?? "";
   const cuisine = search.cuisine ?? "";
-  const { data } = useSuspenseQuery(restaurantsQuery({ q, cuisine }));
+  const city = search.city ?? "";
+  const { data } = useSuspenseQuery(restaurantsQuery({ q, cuisine, city }));
   const [term, setTerm] = useState(q);
 
   return (
@@ -129,8 +135,18 @@ function Index() {
       </section>
 
       <PageShell>
+        <nav aria-label="Filter by city" className="mb-6 flex gap-1 border-b">
+          <CityTab label="All" active={city === ""} city={undefined} />
+          {data.cities.map((name) => (
+            <CityTab key={name} label={name} active={sameCuisine(city, name)} city={name} />
+          ))}
+        </nav>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-2xl font-bold sm:text-3xl">Restaurants near you</h2>
+          <h2 className="text-2xl font-bold sm:text-3xl">
+            {city
+              ? `Restaurants in ${data.cities.find((name) => sameCuisine(city, name)) ?? city}`
+              : "Restaurants near you"}
+          </h2>
           <div className="flex flex-wrap gap-2" aria-label="Filter by cuisine">
             <CuisineChip label="All" active={cuisine === ""} cuisine={undefined} />
             {data.cuisines.map((name) => (
@@ -147,7 +163,7 @@ function Index() {
         {data.restaurants.length === 0 ? (
           <div className="mt-8">
             <Notice title="No restaurants match">
-              <p>Try a different search or cuisine.</p>
+              <p>Try a different search, city or cuisine.</p>
               <Button asChild variant="outline">
                 <Link to="/">Clear filters</Link>
               </Button>
@@ -164,6 +180,32 @@ function Index() {
         )}
       </PageShell>
     </>
+  );
+}
+
+function CityTab({
+  label,
+  active,
+  city,
+}: {
+  label: string;
+  active: boolean;
+  city: string | undefined;
+}) {
+  return (
+    <Link
+      to="/"
+      search={(prev) => ({ ...prev, city })}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
+        active
+          ? "border-primary text-foreground"
+          : "border-transparent text-muted-foreground hover:text-foreground",
+      )}
+    >
+      {label}
+    </Link>
   );
 }
 

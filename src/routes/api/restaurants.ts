@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// GET /api/restaurants?cuisine=Indian&q=dosa — public catalog data only; cuisine matches case-insensitively.
+// GET /api/restaurants?cuisine=Andhra&city=Kalikiri&q=dosa — public catalog data only; cuisine and city match case-insensitively.
 export const Route = createFileRoute("/api/restaurants")({
   server: {
     handlers: {
