@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/restaurant")({
     const tab = search["tab"];
     return typeof tab === "string" ? { tab } : {};
   },
-  head: () => noindexHead("Restaurant dashboard — Foodaby", "Manage your restaurant, menu and incoming orders."),
+  head: () => noindexHead("Restaurant dashboard — Foodebe", "Manage your restaurant, menu and incoming orders."),
   component: () => (
     <RoleGate allow="restaurant">
       <DashboardPage />

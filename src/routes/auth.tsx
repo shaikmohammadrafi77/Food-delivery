@@ -20,12 +20,12 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "Sign in or create an account — Foodaby" },
-      { name: "description", content: "Sign in to Foodaby as a customer, restaurant or driver." },
-      { property: "og:title", content: "Sign in or create an account — Foodaby" },
+      { title: "Sign in or create an account — Foodebe" },
+      { name: "description", content: "Sign in to Foodebe as a customer, restaurant or driver." },
+      { property: "og:title", content: "Sign in or create an account — Foodebe" },
       {
         property: "og:description",
-        content: "Sign in to Foodaby as a customer, restaurant or driver.",
+        content: "Sign in to Foodebe as a customer, restaurant or driver.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -52,7 +52,7 @@ function AuthPage() {
   const failed = search.error !== undefined;
   const message =
     search.error === "access_denied"
-      ? "Access to Foodaby is limited for this account."
+      ? "Access to Foodebe is limited for this account."
       : (search.error_description ?? null);
   const shared = {
     client: lovable.auth,
@@ -71,7 +71,7 @@ function AuthPage() {
 
   return (
     <main className="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
-      <h1 className="text-3xl font-extrabold">Welcome to Foodaby</h1>
+      <h1 className="text-3xl font-extrabold">Welcome to Foodebe</h1>
       <p className="mt-1 text-muted-foreground">
         Sign in, or create an account for how you'll use it.
       </p>
@@ -104,7 +104,7 @@ function AuthPage() {
           )}
         </div>
         <p className="mt-6 text-sm font-medium">
-          After signing in you'll choose how you use Foodaby:
+          After signing in you'll choose how you use Foodebe:
         </p>
         <ul className="mt-2 grid grid-cols-3 gap-2">
           {ROLE_HINTS.map((option) => (

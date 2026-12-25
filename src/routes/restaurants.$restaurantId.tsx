@@ -24,9 +24,9 @@ export const Route = createFileRoute("/restaurants/$restaurantId")({
   },
   head: ({ loaderData }) => {
     if (!loaderData)
-      return { meta: [{ title: "Restaurant — Foodaby" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.name} — order on Foodaby`;
-    const description = loaderData.description || `Order from ${loaderData.name} on Foodaby.`;
+      return { meta: [{ title: "Restaurant — Foodebe" }, { name: "robots", content: "noindex" }] };
+    const title = `${loaderData.name} — order on Foodebe`;
+    const description = loaderData.description || `Order from ${loaderData.name} on Foodebe.`;
     return {
       meta: [
         { title },

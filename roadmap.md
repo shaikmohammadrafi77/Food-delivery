@@ -1,4 +1,4 @@
-# Foodaby roadmap
+# Foodebe roadmap
 
 ## Done
 - Phase 1 — accounts with customer, restaurant and driver roles; restaurant and menu management; browsing, cart, checkout (pay on delivery); order tracking.

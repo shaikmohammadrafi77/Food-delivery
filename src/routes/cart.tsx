@@ -9,10 +9,10 @@ import { formatINR } from "@/lib/money";
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "Your cart — Foodaby" },
-      { name: "description", content: "Review the dishes in your Foodaby cart before checkout." },
-      { property: "og:title", content: "Your cart — Foodaby" },
-      { property: "og:description", content: "Review the dishes in your Foodaby cart before checkout." },
+      { title: "Your cart — Foodebe" },
+      { name: "description", content: "Review the dishes in your Foodebe cart before checkout." },
+      { property: "og:title", content: "Your cart — Foodebe" },
+      { property: "og:description", content: "Review the dishes in your Foodebe cart before checkout." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

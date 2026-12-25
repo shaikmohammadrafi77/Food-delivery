@@ -26,7 +26,7 @@ export function BrandMark() {
   return (
     <span className="flex items-center gap-2">
       <img src="/favicon.svg" alt="" className="size-8" />
-      <span className="font-display text-xl font-bold tracking-tight">Foodaby</span>
+      <span className="font-display text-xl font-bold tracking-tight">Foodebe</span>
     </span>
   );
 }
@@ -41,7 +41,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-        <Link to="/" aria-label="Foodaby home" className="shrink-0">
+        <Link to="/" aria-label="Foodebe home" className="shrink-0">
           <BrandMark />
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2">

@@ -1,4 +1,4 @@
-# Foodaby
+# Foodebe
 
 Food delivery platform with customer, restaurant and driver accounts. Built with TanStack Start (React, Tailwind) on Lovable Cloud (Postgres, sign-in). It runs in Lovable's preview and is published from there; there is no Docker Compose setup.
 

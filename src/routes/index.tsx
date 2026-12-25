@@ -29,12 +29,12 @@ export const Route = createFileRoute("/")({
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(restaurantsQuery(deps)),
   head: () => ({
     meta: [
-      { title: "Foodaby — food delivery from local restaurants" },
+      { title: "Foodebe — food delivery from local restaurants" },
       {
         name: "description",
-        content: "Browse local restaurants, fill your cart and track your order with Foodaby.",
+        content: "Browse local restaurants, fill your cart and track your order with Foodebe.",
       },
-      { property: "og:title", content: "Foodaby — food delivery from local restaurants" },
+      { property: "og:title", content: "Foodebe — food delivery from local restaurants" },
       {
         property: "og:description",
         content: "Browse local restaurants, fill your cart and track your order.",

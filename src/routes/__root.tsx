@@ -90,16 +90,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Foodaby — food delivery from local restaurants" },
+      { title: "Foodebe — food delivery from local restaurants" },
       {
         name: "description",
-        content: "Order from local restaurants and track your delivery with Foodaby.",
+        content: "Order from local restaurants and track your delivery with Foodebe.",
       },
-      { name: "author", content: "Foodaby" },
-      { property: "og:title", content: "Foodaby — food delivery from local restaurants" },
+      { name: "author", content: "Foodebe" },
+      { property: "og:title", content: "Foodebe — food delivery from local restaurants" },
       {
         property: "og:description",
-        content: "Order from local restaurants and track your delivery with Foodaby.",
+        content: "Order from local restaurants and track your delivery with Foodebe.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

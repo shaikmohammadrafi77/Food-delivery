@@ -21,8 +21,8 @@ export const Route = createFileRoute("/onboarding")({
   },
   head: () =>
     noindexHead(
-      "Choose your account type — Foodaby",
-      "Tell Foodaby whether you order, sell or deliver food.",
+      "Choose your account type — Foodebe",
+      "Tell Foodebe whether you order, sell or deliver food.",
     ),
   component: OnboardingPage,
 });
@@ -72,7 +72,7 @@ function OnboardingPage() {
 
   return (
     <main className="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
-      <h1 className="text-3xl font-extrabold">How will you use Foodaby?</h1>
+      <h1 className="text-3xl font-extrabold">How will you use Foodebe?</h1>
       <p className="mt-1 text-muted-foreground">
         Pick one. This can't be changed later for this account.
       </p>

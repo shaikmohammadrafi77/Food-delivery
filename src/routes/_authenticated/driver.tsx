@@ -5,7 +5,7 @@ import { PageShell } from "@/components/order-bits";
 import { RoleGate, noindexHead } from "@/components/role-gate";
 
 export const Route = createFileRoute("/_authenticated/driver")({
-  head: () => noindexHead("Deliveries — Foodaby", "Your Foodaby driver home."),
+  head: () => noindexHead("Deliveries — Foodebe", "Your Foodebe driver home."),
   component: () => (
     <RoleGate allow="driver">
       <PageShell className="max-w-2xl">

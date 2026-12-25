@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatINR } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/orders/")({
-  head: () => noindexHead("My orders — Foodaby", "Your Foodaby orders and their status."),
+  head: () => noindexHead("My orders — Foodebe", "Your Foodebe orders and their status."),
   component: () => (
     <RoleGate allow="customer">
       <OrdersPage />

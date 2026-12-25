@@ -15,7 +15,7 @@ import { useCart } from "@/lib/cart";
 import { formatINR } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/checkout")({
-  head: () => noindexHead("Checkout — Foodaby", "Enter your delivery details and place your Foodaby order."),
+  head: () => noindexHead("Checkout — Foodebe", "Enter your delivery details and place your Foodebe order."),
   component: () => (
     <RoleGate allow="customer">
       <CheckoutPage />

@@ -22,7 +22,7 @@ import { formatINR } from "@/lib/money";
 import { canCustomerCancel, isActiveStatus } from "@/lib/orders";
 
 export const Route = createFileRoute("/_authenticated/orders/$orderId")({
-  head: () => noindexHead("Track your order — Foodaby", "Follow your Foodaby order from the kitchen to your door."),
+  head: () => noindexHead("Track your order — Foodebe", "Follow your Foodebe order from the kitchen to your door."),
   component: OrderPage,
 });
 
