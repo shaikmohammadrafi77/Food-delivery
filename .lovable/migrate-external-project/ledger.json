@@ -1,0 +1,93 @@
+[
+ {
+  "capability": "code",
+  "source": "github repo",
+  "outcome": "All pages, components, catalog API and tests copied",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema",
+  "source": "drizzle migrations 0000-0003",
+  "outcome": "Applied as one migration without auth.users links; choose_role replaces the sign-up trigger",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "records: catalogue in repo",
+  "source": "migration + db/seeds",
+  "outcome": "Seeded",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "records: catalogue only in source database",
+  "source": "source database",
+  "outcome": "17 restaurants and dishes missing",
+  "status": "pending",
+  "next_action": "user exports restaurants and menu_items as CSV"
+ },
+ {
+  "capability": "records: orders",
+  "source": "source database",
+  "outcome": "Not imported",
+  "status": "pending",
+  "next_action": "user exports orders and order_items or skips"
+ },
+ {
+  "capability": "auth identities",
+  "source": "Supabase Auth in source project",
+  "outcome": "Replaced by Lovable Auth; existing users not imported",
+  "status": "pending",
+  "next_action": "user exports users (id, email), profiles and user_roles or skips"
+ },
+ {
+  "capability": "authorization",
+  "source": "RLS + has_role + RoleGate",
+  "outcome": "Preserved; role chosen once on /onboarding",
+  "status": "pending",
+  "next_action": "verify signed-in flow"
+ },
+ {
+  "capability": "uploaded file bytes",
+  "source": "source project CDN assets (20 images)",
+  "outcome": "Unreachable from this project; hero and 12 restaurant photos regenerated",
+  "status": "accepted-pending",
+  "next_action": "user sends originals if wanted"
+ },
+ {
+  "capability": "external providers",
+  "source": "Google sign-in",
+  "outcome": "Available on the hosted sign-in page (managed credentials)",
+  "status": "pending",
+  "next_action": "verify on published app"
+ },
+ {
+  "capability": "public endpoints",
+  "source": "/api/restaurants, /api/public/restaurants",
+  "outcome": "Preserved",
+  "status": "pending",
+  "next_action": "verify"
+ },
+ {
+  "capability": "callbacks/webhooks/schedules",
+  "source": "none in source",
+  "outcome": "n/a",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "secrets",
+  "source": "none beyond backend keys",
+  "outcome": "n/a",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "cutover",
+  "source": "source published site",
+  "outcome": "Not changed",
+  "status": "pending",
+  "next_action": "user decides"
+ }
+]

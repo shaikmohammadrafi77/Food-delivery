@@ -1,29 +1,24 @@
-# Welcome to your Lovable project
+# Foodaby
 
-This project was built with [Lovable](https://lovable.dev).
+Food delivery platform with customer, restaurant and driver accounts. Built with TanStack Start (React, Tailwind) on Lovable Cloud (Postgres, sign-in). It runs in Lovable's preview and is published from there; there is no Docker Compose setup.
 
-## Build with Lovable
+## Run and test
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+bun install
+bun run dev      # http://localhost:8080
+bun run test     # unit tests (money, cuisine, order rules)
 ```
 
-## Built with
+## What is here (Phase 1)
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+- Sign-up / sign-in on Lovable Auth's hosted pages (email, Google); each account then picks a role once (customer, restaurant, driver).
+- Restaurants and menus: public browsing with search and cuisine filter; owners create, edit and delete their restaurant and dishes.
+- Cart, checkout (pay on delivery) and order tracking; restaurants move orders through each status.
+- `GET /api/restaurants?cuisine=Indian&q=` returns the public restaurant list as JSON (cuisine is case-insensitive).
+
+## Rules worth knowing
+
+- Money is INR in integer paise (`*_paise` columns); show it only with `formatINR` from `src/lib/money.ts`.
+- Orders are created and moved only by the `place_order` and `update_order_status` database functions.
+- Database changes live in `drizzle/migrations/`; demo data is in the first migration.
