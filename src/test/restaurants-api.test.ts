@@ -28,9 +28,9 @@ describe("GET /api/restaurants cuisine filter", () => {
     process.env["SUPABASE_PUBLISHABLE_KEY"] ??= import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
   });
 
-  it("returns at least 8 Andhra restaurants", async () => {
+  it("returns all 12 Andhra restaurants", async () => {
     const body = await get("?cuisine=Andhra");
-    expect(body.count).toBeGreaterThanOrEqual(8);
+    expect(body.count).toBe(12);
     expect(new Set(body.restaurants.map((restaurant) => restaurant.cuisine))).toEqual(
       new Set(["Andhra"]),
     );
@@ -57,16 +57,16 @@ describe("GET /api/restaurants cuisine filter", () => {
 
   it("does not cut the full list short", async () => {
     expect(RESTAURANT_LIST_LIMIT).toBeGreaterThanOrEqual(50);
-    expect((await get("")).count).toBeGreaterThanOrEqual(29);
+    expect((await get("")).count).toBeGreaterThanOrEqual(27);
   });
 
   it("still returns every Indian restaurant and nothing else", async () => {
     const body = await get("?cuisine=indian");
-    expect(body.count).toBe(8);
+    expect(body.count).toBe(2);
     expect(new Set(body.restaurants.map((restaurant) => restaurant.cuisine))).toEqual(
       new Set(["Indian"]),
     );
-    expect(names(body)).toContain("Saffron House");
+    expect(names(body)).toEqual(["Romantic Family Restaurant", "Saffron House"]);
   });
 
   it("charges delivery in whole paise", async () => {
@@ -88,10 +88,20 @@ describe("GET /api/restaurants city filter", () => {
     process.env["SUPABASE_PUBLISHABLE_KEY"] ??= import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
   });
 
-  const KALIKIRI = ["Chicken Hub", "Five Star Chicken", "Swagath Multicuisine Restaurant A/C"];
+  const KALIKIRI_ANDHRA = [
+    "Chicken Hub",
+    "Dreams Family Restaurant",
+    "Five Star Chicken",
+    "Swagath Multicuisine Restaurant A/C",
+  ];
+  const KALIKIRI = [...KALIKIRI_ANDHRA, "Romantic Family Restaurant"].sort();
 
   it("returns only the Kalikiri restaurants for cuisine=Andhra&city=Kalikiri", async () => {
-    expect(names(await get("?cuisine=Andhra&city=Kalikiri"))).toEqual(KALIKIRI);
+    expect(names(await get("?cuisine=Andhra&city=Kalikiri"))).toEqual(KALIKIRI_ANDHRA);
+  });
+
+  it("returns all five Kalikiri restaurants for city=Kalikiri", async () => {
+    expect(names(await get("?city=Kalikiri"))).toEqual(KALIKIRI);
   });
 
   it("ignores the casing of the city", async () => {
@@ -104,7 +114,7 @@ describe("GET /api/restaurants city filter", () => {
 
   it("shows every city when no city is given", async () => {
     const all = names(await get("?cuisine=Andhra"));
-    expect(all).toEqual(expect.arrayContaining([...KALIKIRI, "Godavari Ruchulu"]));
+    expect(all).toEqual(expect.arrayContaining([...KALIKIRI_ANDHRA, "Godavari Ruchulu"]));
   });
 });
 
@@ -140,9 +150,32 @@ describe("Kalikiri restaurants", () => {
     );
     expect(flags).toEqual({
       "Chicken Hub": true,
+      "Dreams Family Restaurant": false,
       "Five Star Chicken": false,
+      "Romantic Family Restaurant": false,
       "Swagath Multicuisine Restaurant A/C": true,
     });
+  });
+
+  it("adds the two unverified family restaurants without a menu", async () => {
+    const rows = await kalikiri();
+    for (const name of ["Romantic Family Restaurant", "Dreams Family Restaurant"])
+      expect(rows.find((row) => row.name === name)?.menu_items, name).toEqual([]);
+  });
+
+  it("adds Swagath's two listed-price dishes as estimates and skips the unpriced one", async () => {
+    const swagath = (await kalikiri()).find(
+      (row) => row.name === "Swagath Multicuisine Restaurant A/C",
+    );
+    const dish = (name: string) => swagath?.menu_items.filter((item) => item.name === name);
+    expect(dish("Kalmi Biryani")).toEqual([
+      { name: "Kalmi Biryani", price_paise: 26000, price_source: "estimate", is_veg: false },
+    ]);
+    expect(dish("Mutton Kalimirchi")).toEqual([
+      { name: "Mutton Kalimirchi", price_paise: 30000, price_source: "estimate", is_veg: false },
+    ]);
+    expect(swagath?.menu_items.some((item) => /pepper chicken/i.test(item.name))).toBe(false);
+    expect(swagath?.menu_items).toHaveLength(19);
   });
 
   it("hides the restaurants without published prices", async () => {
