@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { supabase } from "@/integrations/supabase/client";
+import { getCheckoutProfile, createCustomerOrder } from "@/lib/checkout.functions";
 import { useCart } from "@/lib/cart";
 import { formatINR } from "@/lib/money";
 
@@ -41,15 +41,7 @@ function CheckoutPage() {
 
   const profile = useQuery({
     queryKey: ["profile", userId],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("full_name, phone")
-        .eq("id", userId)
-        .maybeSingle();
-      if (error) throw error;
-      return data;
-    },
+    queryFn: () => getCheckoutProfile(),
   });
 
   useEffect(() => {
@@ -66,21 +58,19 @@ function CheckoutPage() {
   const placeOrder = useMutation({
     mutationFn: async (input: z.infer<typeof checkoutSchema>) => {
       if (!cart.restaurant) throw new Error("Your cart is empty");
-      const { data, error } = await supabase.rpc("place_order", {
-        p_restaurant_id: cart.restaurant.id,
-        p_items: cart.lines.map((line) => ({
-          menu_item_id: line.menuItemId,
-          quantity: line.quantity,
-        })),
-        p_customer_name: input.name,
-        p_customer_phone: input.phone,
-        p_delivery_address: input.address,
-        p_notes: input.notes,
+      return createCustomerOrder({
+        data: {
+          restaurantId: cart.restaurant.id,
+          items: cart.lines.map((line) => ({
+            menuItemId: line.menuItemId,
+            quantity: line.quantity,
+          })),
+          name: input.name,
+          phone: input.phone,
+          address: input.address,
+          notes: input.notes,
+        },
       });
-      if (error) throw new Error(error.message);
-      // Remember the phone for next time; a failure here must not block the order.
-      await supabase.from("profiles").update({ phone: input.phone }).eq("id", userId);
-      return data;
     },
     onSuccess: async (orderId) => {
       await queryClient.invalidateQueries({ queryKey: ["orders"] });

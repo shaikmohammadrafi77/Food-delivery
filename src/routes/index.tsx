@@ -4,7 +4,7 @@ import { Clock, Search } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
-import heroAsset from "@/assets/hero.jpg.asset.json";
+
 import { PageShell, Notice } from "@/components/order-bits";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -124,7 +124,7 @@ function Index() {
             </form>
           </div>
           <img
-            src={heroAsset.url}
+            src="/images/hero.jpg"
             alt="A shared table of pizza, tacos, curry and sushi"
             width={1120}
             height={1400}

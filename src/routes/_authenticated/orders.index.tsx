@@ -4,7 +4,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { Notice, PageShell, StatusBadge } from "@/components/order-bits";
 import { RoleGate, noindexHead } from "@/components/role-gate";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { getMyOrders } from "@/lib/order.functions";
 import { formatINR } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/orders/")({
@@ -21,17 +21,7 @@ function OrdersPage() {
   const orders = useQuery({
     queryKey: ["orders", "mine", userId],
     refetchInterval: 15_000,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("orders")
-        .select("id, status, total_paise, created_at, restaurants(name)")
-        .eq("customer_id", userId)
-        .order("created_at", { ascending: false })
-        .order("id")
-        .limit(50);
-      if (error) throw error;
-      return data;
-    },
+    queryFn: () => getMyOrders(),
   });
 
   return (

@@ -17,7 +17,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { cancelCustomerOrder, getCustomerOrder } from "@/lib/order.functions";
 import { formatINR } from "@/lib/money";
 import { canCustomerCancel, isActiveStatus } from "@/lib/orders";
 
@@ -41,28 +41,12 @@ function OrderPage() {
     queryKey: ["orders", "detail", orderId],
     refetchInterval: (query) =>
       query.state.data && isActiveStatus(query.state.data.status) ? 5_000 : false,
-    queryFn: async () => {
-      if (!UUID.test(orderId)) return null;
-      const { data, error } = await supabase
-        .from("orders")
-        .select(
-          "id, customer_id, status, subtotal_paise, delivery_fee_paise, total_paise, delivery_address, notes, created_at, restaurants(name), order_items(id, name, unit_price_paise, quantity)",
-        )
-        .eq("id", orderId)
-        .maybeSingle();
-      if (error) throw error;
-      return data;
-    },
+    queryFn: () =>
+      UUID.test(orderId) ? getCustomerOrder({ data: { orderId } }) : null,
   });
 
   const cancel = useMutation({
-    mutationFn: async () => {
-      const { error } = await supabase.rpc("update_order_status", {
-        p_order_id: orderId,
-        p_status: "cancelled",
-      });
-      if (error) throw new Error(error.message);
-    },
+    mutationFn: () => cancelCustomerOrder({ data: { orderId } }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["orders"] });
       toast.success("Order cancelled");
