@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "/var/lib/jenkins/.bun/bin:${env.PATH}"
+    }
+
     stages {
 
         stage('Checkout') {
