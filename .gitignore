@@ -30,3 +30,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local environment and generated files
+.env
+.scannerwork/
+/0
+*.supabase-backup
+*.backup
+*.bak
