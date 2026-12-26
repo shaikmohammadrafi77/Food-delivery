@@ -30,8 +30,8 @@ pipeline {
 
         stage('Unit Tests') {
             steps {
-                echo 'Running unit tests'
-                sh 'bun run test'
+                echo 'Running unit tests using Node.js'
+                sh 'node ./node_modules/vitest/vitest.mjs run'
             }
         }
 
