@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -21,8 +22,6 @@ pipeline {
             }
         }
 
-        
-
         stage('Install Dependencies') {
             steps {
                 echo 'Installing project dependencies'
@@ -33,7 +32,15 @@ pipeline {
         stage('Unit Tests') {
             steps {
                 echo 'Running unit tests using Node.js'
-                sh 'node ./node_modules/vitest/vitest.mjs run'
+                withCredentials([
+                    string(credentialsId: 'foodeye-db-host', variable: 'DB_HOST'),
+                    string(credentialsId: 'foodeye-db-port', variable: 'DB_PORT'),
+                    string(credentialsId: 'foodeye-db-name', variable: 'DB_NAME'),
+                    string(credentialsId: 'foodeye-db-user', variable: 'DB_USER'),
+                    string(credentialsId: 'foodeye-db-password', variable: 'DB_PASSWORD')
+                ]) {
+                    sh 'node ./node_modules/vitest/vitest.mjs run'
+                }
             }
         }
 
