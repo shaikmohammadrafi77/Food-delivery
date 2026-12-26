@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any
 
@@ -38,6 +39,24 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.projectKey=goodfood-delivery \
+                            -Dsonar.projectName=GoodFood-Delivery \
+                            -Dsonar.sources=src \
+                            -Dsonar.exclusions=**/node_modules/**,**/.output/**,**/dist/**,**/coverage/**
+                        """
+                    }
+                }
+            }
+        }
+
         stage('Build') {
             steps {
                 echo 'Building GoodFood Delivery application'
@@ -60,3 +79,4 @@ pipeline {
         }
     }
 }
+```
