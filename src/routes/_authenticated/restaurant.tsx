@@ -2,7 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { Notice, PageShell } from "@/components/order-bits";
-import { MenuManager, RestaurantDetailsForm, RestaurantOrders } from "@/components/restaurant-dashboard";
+import {
+  MenuManager,
+  RestaurantDetailsForm,
+  RestaurantOrders,
+} from "@/components/restaurant-dashboard";
 import { RoleGate, noindexHead } from "@/components/role-gate";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,7 +24,11 @@ export const Route = createFileRoute("/_authenticated/restaurant")({
     const tab = search["tab"];
     return typeof tab === "string" ? { tab } : {};
   },
-  head: () => noindexHead("Restaurant dashboard — Foodebe", "Manage your restaurant, menu and incoming orders."),
+  head: () =>
+    noindexHead(
+      "Restaurant dashboard — Foodebe",
+      "Manage your restaurant, menu and incoming orders.",
+    ),
   component: () => (
     <RoleGate allow="restaurant">
       <DashboardPage />
@@ -63,7 +71,9 @@ function DashboardPage() {
     return (
       <PageShell className="max-w-2xl">
         <h1 className="text-3xl font-extrabold">Set up your restaurant</h1>
-        <p className="mb-6 mt-1 text-muted-foreground">Tell customers who you are. You can add your menu next.</p>
+        <p className="mb-6 mt-1 text-muted-foreground">
+          Tell customers who you are. You can add your menu next.
+        </p>
         <RestaurantDetailsForm userId={userId} restaurant={null} />
       </PageShell>
     );
@@ -106,7 +116,9 @@ function DashboardPage() {
       <div className="mt-6">
         {tab === "orders" && <RestaurantOrders restaurantId={data.id} />}
         {tab === "menu" && <MenuManager restaurantId={data.id} />}
-        {tab === "details" && <RestaurantDetailsForm key={data.updated_at} userId={userId} restaurant={data} />}
+        {tab === "details" && (
+          <RestaurantDetailsForm key={data.updated_at} userId={userId} restaurant={data} />
+        )}
       </div>
     </PageShell>
   );

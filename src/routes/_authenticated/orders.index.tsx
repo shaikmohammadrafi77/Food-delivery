@@ -59,10 +59,15 @@ function OrdersPage() {
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-2xl border bg-card p-4 transition-colors hover:bg-accent/40"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-semibold">{order.restaurants?.name ?? "Restaurant"}</p>
+                    <p className="truncate font-semibold">
+                      {order.restaurants?.name ?? "Restaurant"}
+                    </p>
                     <p className="text-sm text-muted-foreground">
-                      {new Date(order.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })} ·{" "}
-                      {formatINR(order.total_paise)}
+                      {new Date(order.created_at).toLocaleString([], {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })}{" "}
+                      · {formatINR(order.total_paise)}
                     </p>
                   </div>
                   <StatusBadge status={order.status} />

@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 import { MAX_QUANTITY, cartTotals, type CartLine } from "@/lib/orders";
 
@@ -54,7 +62,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addItem = useCallback<CartContextValue["addItem"]>(
     (restaurant, item) => {
-      const replaced = state.restaurant !== null && state.restaurant.id !== restaurant.id && state.lines.length > 0;
+      const replaced =
+        state.restaurant !== null &&
+        state.restaurant.id !== restaurant.id &&
+        state.lines.length > 0;
       setState((prev) => {
         const sameRestaurant = prev.restaurant?.id === restaurant.id;
         const lines = sameRestaurant ? prev.lines : [];
@@ -79,7 +90,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
         quantity <= 0
           ? prev.lines.filter((line) => line.menuItemId !== menuItemId)
           : prev.lines.map((line) =>
-              line.menuItemId === menuItemId ? { ...line, quantity: Math.min(MAX_QUANTITY, quantity) } : line,
+              line.menuItemId === menuItemId
+                ? { ...line, quantity: Math.min(MAX_QUANTITY, quantity) }
+                : line,
             );
       return { restaurant: lines.length === 0 ? null : prev.restaurant, lines };
     });

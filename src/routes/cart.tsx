@@ -12,7 +12,10 @@ export const Route = createFileRoute("/cart")({
       { title: "Your cart — Foodebe" },
       { name: "description", content: "Review the dishes in your Foodebe cart before checkout." },
       { property: "og:title", content: "Your cart — Foodebe" },
-      { property: "og:description", content: "Review the dishes in your Foodebe cart before checkout." },
+      {
+        property: "og:description",
+        content: "Review the dishes in your Foodebe cart before checkout.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -56,7 +59,10 @@ function CartPage() {
 
       <ul className="mt-6 divide-y rounded-2xl border bg-card">
         {cart.lines.map((line) => (
-          <li key={line.menuItemId} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-4">
+          <li
+            key={line.menuItemId}
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-4"
+          >
             <div className="min-w-0">
               <p className="truncate font-semibold">{line.name}</p>
               <p className="text-sm text-muted-foreground">{formatINR(line.pricePaise)} each</p>

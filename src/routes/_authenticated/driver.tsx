@@ -15,8 +15,8 @@ export const Route = createFileRoute("/_authenticated/driver")({
           </span>
           <h1 className="mt-4 text-3xl font-extrabold">Your driver account is ready</h1>
           <p className="mx-auto mt-2 max-w-md text-muted-foreground">
-            Delivery assignments open in the next phase. Orders that are ready for pickup will appear here for you to
-            accept and deliver.
+            Delivery assignments open in the next phase. Orders that are ready for pickup will
+            appear here for you to accept and deliver.
           </p>
         </div>
       </PageShell>

@@ -15,7 +15,8 @@ import { useCart } from "@/lib/cart";
 import { formatINR } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/checkout")({
-  head: () => noindexHead("Checkout — Foodebe", "Enter your delivery details and place your Foodebe order."),
+  head: () =>
+    noindexHead("Checkout — Foodebe", "Enter your delivery details and place your Foodebe order."),
   component: () => (
     <RoleGate allow="customer">
       <CheckoutPage />
@@ -41,7 +42,11 @@ function CheckoutPage() {
   const profile = useQuery({
     queryKey: ["profile", userId],
     queryFn: async () => {
-      const { data, error } = await supabase.from("profiles").select("full_name, phone").eq("id", userId).maybeSingle();
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("full_name, phone")
+        .eq("id", userId)
+        .maybeSingle();
       if (error) throw error;
       return data;
     },
@@ -51,7 +56,11 @@ function CheckoutPage() {
     const saved = profile.data;
     if (prefilled || !saved) return;
     setPrefilled(true);
-    setForm((prev) => ({ ...prev, name: prev.name || saved.full_name, phone: prev.phone || saved.phone }));
+    setForm((prev) => ({
+      ...prev,
+      name: prev.name || saved.full_name,
+      phone: prev.phone || saved.phone,
+    }));
   }, [profile.data, prefilled]);
 
   const placeOrder = useMutation({
@@ -59,7 +68,10 @@ function CheckoutPage() {
       if (!cart.restaurant) throw new Error("Your cart is empty");
       const { data, error } = await supabase.rpc("place_order", {
         p_restaurant_id: cart.restaurant.id,
-        p_items: cart.lines.map((line) => ({ menu_item_id: line.menuItemId, quantity: line.quantity })),
+        p_items: cart.lines.map((line) => ({
+          menu_item_id: line.menuItemId,
+          quantity: line.quantity,
+        })),
         p_customer_name: input.name,
         p_customer_phone: input.phone,
         p_delivery_address: input.address,
@@ -106,7 +118,8 @@ function CheckoutPage() {
 
   const field = (key: keyof typeof form) => ({
     value: form[key],
-    onChange: (event: { target: { value: string } }) => setForm((prev) => ({ ...prev, [key]: event.target.value })),
+    onChange: (event: { target: { value: string } }) =>
+      setForm((prev) => ({ ...prev, [key]: event.target.value })),
   });
 
   return (
@@ -118,16 +131,35 @@ function CheckoutPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="checkout-name">Name</Label>
-              <Input id="checkout-name" autoComplete="name" required maxLength={120} {...field("name")} />
+              <Input
+                id="checkout-name"
+                autoComplete="name"
+                required
+                maxLength={120}
+                {...field("name")}
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="checkout-phone">Phone</Label>
-              <Input id="checkout-phone" type="tel" autoComplete="tel" required maxLength={30} {...field("phone")} />
+              <Input
+                id="checkout-phone"
+                type="tel"
+                autoComplete="tel"
+                required
+                maxLength={30}
+                {...field("phone")}
+              />
             </div>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="checkout-address">Delivery address</Label>
-            <Input id="checkout-address" autoComplete="street-address" required maxLength={300} {...field("address")} />
+            <Input
+              id="checkout-address"
+              autoComplete="street-address"
+              required
+              maxLength={300}
+              {...field("address")}
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="checkout-notes">Notes for the restaurant (optional)</Label>
@@ -156,7 +188,12 @@ function CheckoutPage() {
             fee={cart.totals.deliveryFeePaise}
             total={cart.totals.totalPaise}
           />
-          <Button type="submit" size="lg" className="mt-5 w-full rounded-full" disabled={placeOrder.isPending}>
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-5 w-full rounded-full"
+            disabled={placeOrder.isPending}
+          >
             {placeOrder.isPending ? "Placing order…" : "Place order"}
           </Button>
         </div>

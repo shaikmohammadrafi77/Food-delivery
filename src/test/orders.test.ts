@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { rupeesToPaise, formatINR } from "@/lib/money";
-import { SIGNUP_ROLES, canCustomerCancel, cartTotals, isSignupRole, nextRestaurantStatuses } from "@/lib/orders";
+import {
+  SIGNUP_ROLES,
+  canCustomerCancel,
+  cartTotals,
+  isSignupRole,
+  nextRestaurantStatuses,
+} from "@/lib/orders";
 
 describe("cart totals", () => {
   it("adds line prices times quantity plus the delivery fee", () => {

@@ -66,7 +66,11 @@ describe("GET /api/restaurants cuisine filter", () => {
     expect(new Set(body.restaurants.map((restaurant) => restaurant.cuisine))).toEqual(
       new Set(["Indian"]),
     );
-    expect(names(body)).toEqual(["Romantic Family Restaurant", "Ruchi Restaurant", "Saffron House"]);
+    expect(names(body)).toEqual([
+      "Romantic Family Restaurant",
+      "Ruchi Restaurant",
+      "Saffron House",
+    ]);
   });
 
   it("charges delivery in whole paise", async () => {
@@ -240,11 +244,6 @@ describe("Kalikiri restaurants", () => {
         expect(item.is_veg, item.name).toBe(false);
     }
     const veg = [...new Set(items.filter((item) => item.is_veg).map((item) => item.name))].sort();
-    expect(veg).toEqual([
-      "Ghee Rice",
-      "Gobi Rice",
-      "Jeera Rice",
-      "Veg Fried Rice",
-    ]);
+    expect(veg).toEqual(["Ghee Rice", "Gobi Rice", "Jeera Rice", "Veg Fried Rice"]);
   });
 });

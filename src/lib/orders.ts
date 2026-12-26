@@ -78,7 +78,12 @@ export function cartTotals(lines: readonly CartLine[], deliveryFeePaise: number)
   const subtotalPaise = lines.reduce((sum, line) => sum + line.pricePaise * line.quantity, 0);
   const itemCount = lines.reduce((sum, line) => sum + line.quantity, 0);
   const feePaise = lines.length === 0 ? 0 : deliveryFeePaise;
-  return { subtotalPaise, deliveryFeePaise: feePaise, totalPaise: subtotalPaise + feePaise, itemCount };
+  return {
+    subtotalPaise,
+    deliveryFeePaise: feePaise,
+    totalPaise: subtotalPaise + feePaise,
+    itemCount,
+  };
 }
 
 export function homeForRole(role: AppRole | null): "/" | "/restaurant" | "/driver" {

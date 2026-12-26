@@ -22,7 +22,11 @@ import { formatINR } from "@/lib/money";
 import { canCustomerCancel, isActiveStatus } from "@/lib/orders";
 
 export const Route = createFileRoute("/_authenticated/orders/$orderId")({
-  head: () => noindexHead("Track your order — Foodebe", "Follow your Foodebe order from the kitchen to your door."),
+  head: () =>
+    noindexHead(
+      "Track your order — Foodebe",
+      "Follow your Foodebe order from the kitchen to your door.",
+    ),
   component: OrderPage,
 });
 
@@ -35,7 +39,8 @@ function OrderPage() {
 
   const order = useQuery({
     queryKey: ["orders", "detail", orderId],
-    refetchInterval: (query) => (query.state.data && isActiveStatus(query.state.data.status) ? 5_000 : false),
+    refetchInterval: (query) =>
+      query.state.data && isActiveStatus(query.state.data.status) ? 5_000 : false,
     queryFn: async () => {
       if (!UUID.test(orderId)) return null;
       const { data, error } = await supabase
@@ -52,7 +57,10 @@ function OrderPage() {
 
   const cancel = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.rpc("update_order_status", { p_order_id: orderId, p_status: "cancelled" });
+      const { error } = await supabase.rpc("update_order_status", {
+        p_order_id: orderId,
+        p_status: "cancelled",
+      });
       if (error) throw new Error(error.message);
     },
     onSuccess: async () => {
@@ -90,7 +98,10 @@ function OrderPage() {
   return (
     <PageShell className="max-w-3xl">
       {isCustomer && (
-        <Link to="/orders" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground">
+        <Link
+          to="/orders"
+          className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
+        >
           <ArrowLeft className="size-4" /> My orders
         </Link>
       )}
@@ -99,7 +110,10 @@ function OrderPage() {
           <h1 className="text-3xl font-extrabold">{data.restaurants?.name ?? "Your order"}</h1>
           <p className="text-sm text-muted-foreground">
             Order #{data.id.slice(0, 8).toUpperCase()} ·{" "}
-            {new Date(data.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}
+            {new Date(data.created_at).toLocaleString([], {
+              dateStyle: "medium",
+              timeStyle: "short",
+            })}
           </p>
         </div>
         <StatusBadge status={data.status} />
@@ -125,7 +139,9 @@ function OrderPage() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Keep order</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => cancel.mutate()}>Yes, cancel it</AlertDialogAction>
+                  <AlertDialogAction onClick={() => cancel.mutate()}>
+                    Yes, cancel it
+                  </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
@@ -144,7 +160,11 @@ function OrderPage() {
               </li>
             ))}
           </ul>
-          <TotalsRows subtotal={data.subtotal_paise} fee={data.delivery_fee_paise} total={data.total_paise} />
+          <TotalsRows
+            subtotal={data.subtotal_paise}
+            fee={data.delivery_fee_paise}
+            total={data.total_paise}
+          />
           <p className="mt-4 text-sm text-muted-foreground">Pay on delivery</p>
           <div className="mt-4 border-t pt-4 text-sm">
             <p className="font-semibold">Delivering to</p>

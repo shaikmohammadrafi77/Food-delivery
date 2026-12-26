@@ -17,7 +17,14 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -43,10 +50,20 @@ const detailsSchema = z.object({
   cuisine: z.string().trim().min(1, "Enter a cuisine").max(40),
   description: z.string().trim().max(600),
   address: z.string().trim().max(200),
-  prepMinutes: z.coerce.number().int().min(5, "Prep time must be 5–180 minutes").max(180, "Prep time must be 5–180 minutes"),
+  prepMinutes: z.coerce
+    .number()
+    .int()
+    .min(5, "Prep time must be 5–180 minutes")
+    .max(180, "Prep time must be 5–180 minutes"),
 });
 
-export function RestaurantDetailsForm({ userId, restaurant }: { userId: string; restaurant: Restaurant | null }) {
+export function RestaurantDetailsForm({
+  userId,
+  restaurant,
+}: {
+  userId: string;
+  restaurant: Restaurant | null;
+}) {
   const queryClient = useQueryClient();
   const [form, setForm] = useState({
     name: restaurant?.name ?? "",
@@ -67,8 +84,10 @@ export function RestaurantDetailsForm({ userId, restaurant }: { userId: string; 
     mutationFn: async () => {
       const parsed = detailsSchema.safeParse(form);
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the form");
-      const feePaise = form.fee.trim() === "0" || form.fee.trim() === "0.00" ? 0 : rupeesToPaise(form.fee);
-      if (feePaise === null || feePaise > 50000) throw new Error("Delivery fee must be between ₹0 and ₹500");
+      const feePaise =
+        form.fee.trim() === "0" || form.fee.trim() === "0.00" ? 0 : rupeesToPaise(form.fee);
+      if (feePaise === null || feePaise > 50000)
+        throw new Error("Delivery fee must be between ₹0 and ₹500");
       const values = {
         name: parsed.data.name,
         cuisine: normalizeCuisine(parsed.data.cuisine),
@@ -92,7 +111,10 @@ export function RestaurantDetailsForm({ userId, restaurant }: { userId: string; 
   const toggleOpen = useMutation({
     mutationFn: async (isOpen: boolean) => {
       if (!restaurant) return;
-      const { error } = await supabase.from("restaurants").update({ is_open: isOpen }).eq("id", restaurant.id);
+      const { error } = await supabase
+        .from("restaurants")
+        .update({ is_open: isOpen })
+        .eq("id", restaurant.id);
       if (error) throw new Error(error.message);
     },
     onSuccess: invalidate,
@@ -120,7 +142,8 @@ export function RestaurantDetailsForm({ userId, restaurant }: { userId: string; 
 
   const field = (key: keyof typeof form) => ({
     value: form[key],
-    onChange: (event: { target: { value: string } }) => setForm((prev) => ({ ...prev, [key]: event.target.value })),
+    onChange: (event: { target: { value: string } }) =>
+      setForm((prev) => ({ ...prev, [key]: event.target.value })),
   });
 
   return (
@@ -131,7 +154,9 @@ export function RestaurantDetailsForm({ userId, restaurant }: { userId: string; 
             <Label htmlFor="restaurant-open" className="text-base font-semibold">
               Accepting orders
             </Label>
-            <p className="text-sm text-muted-foreground">Turn off to show as closed and stop new orders.</p>
+            <p className="text-sm text-muted-foreground">
+              Turn off to show as closed and stop new orders.
+            </p>
           </div>
           <Switch
             id="restaurant-open"
@@ -156,12 +181,23 @@ export function RestaurantDetailsForm({ userId, restaurant }: { userId: string; 
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="restaurant-cuisine">Cuisine</Label>
-            <Input id="restaurant-cuisine" required maxLength={40} placeholder="Pizza, Thai, Burgers…" {...field("cuisine")} />
+            <Input
+              id="restaurant-cuisine"
+              required
+              maxLength={40}
+              placeholder="Pizza, Thai, Burgers…"
+              {...field("cuisine")}
+            />
           </div>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="restaurant-description">Short description</Label>
-          <Textarea id="restaurant-description" rows={3} maxLength={600} {...field("description")} />
+          <Textarea
+            id="restaurant-description"
+            rows={3}
+            maxLength={600}
+            {...field("description")}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="restaurant-address">Address</Label>
@@ -242,7 +278,10 @@ export function MenuManager({ restaurantId }: { restaurantId: string }) {
 
   const setAvailable = useMutation({
     mutationFn: async (input: { id: string; available: boolean }) => {
-      const { error } = await supabase.from("menu_items").update({ is_available: input.available }).eq("id", input.id);
+      const { error } = await supabase
+        .from("menu_items")
+        .update({ is_available: input.available })
+        .eq("id", input.id);
       if (error) throw new Error(error.message);
     },
     onSuccess: invalidate,
@@ -282,7 +321,10 @@ export function MenuManager({ restaurantId }: { restaurantId: string }) {
         ) : (
           <ul className="divide-y rounded-2xl border bg-card">
             {items.data.map((item) => (
-              <li key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-4">
+              <li
+                key={item.id}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-4"
+              >
                 <div className="min-w-0">
                   <p className="truncate font-semibold">{item.name}</p>
                   <p className="text-sm text-muted-foreground">
@@ -293,9 +335,16 @@ export function MenuManager({ restaurantId }: { restaurantId: string }) {
                   <Switch
                     checked={item.is_available}
                     aria-label={`${item.name} available`}
-                    onCheckedChange={(checked) => setAvailable.mutate({ id: item.id, available: checked })}
+                    onCheckedChange={(checked) =>
+                      setAvailable.mutate({ id: item.id, available: checked })
+                    }
                   />
-                  <Button variant="ghost" size="icon" aria-label={`Edit ${item.name}`} onClick={() => setEditing(item)}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Edit ${item.name}`}
+                    onClick={() => setEditing(item)}
+                  >
                     <Pencil />
                   </Button>
                   <AlertDialog>
@@ -307,11 +356,15 @@ export function MenuManager({ restaurantId }: { restaurantId: string }) {
                     <AlertDialogContent>
                       <AlertDialogHeader>
                         <AlertDialogTitle>Delete {item.name}?</AlertDialogTitle>
-                        <AlertDialogDescription>It will disappear from your menu right away.</AlertDialogDescription>
+                        <AlertDialogDescription>
+                          It will disappear from your menu right away.
+                        </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel>Keep it</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => remove.mutate(item.id)}>Delete</AlertDialogAction>
+                        <AlertDialogAction onClick={() => remove.mutate(item.id)}>
+                          Delete
+                        </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
@@ -358,7 +411,8 @@ function MenuItemDialog({
       const parsed = itemSchema.safeParse(form);
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the form");
       const pricePaise = rupeesToPaise(form.price);
-      if (pricePaise === null || pricePaise < 100 || pricePaise > 10000000) throw new Error("Enter a price in rupees, like 249");
+      if (pricePaise === null || pricePaise < 100 || pricePaise > 10000000)
+        throw new Error("Enter a price in rupees, like 249");
       const values = { ...parsed.data, price_paise: pricePaise };
       const { error } = item
         ? await supabase.from("menu_items").update(values).eq("id", item.id)
@@ -375,7 +429,8 @@ function MenuItemDialog({
 
   const field = (key: keyof typeof form) => ({
     value: form[key],
-    onChange: (event: { target: { value: string } }) => setForm((prev) => ({ ...prev, [key]: event.target.value })),
+    onChange: (event: { target: { value: string } }) =>
+      setForm((prev) => ({ ...prev, [key]: event.target.value })),
   });
 
   return (
@@ -403,7 +458,13 @@ function MenuItemDialog({
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="dish-price">Price (₹)</Label>
-              <Input id="dish-price" inputMode="decimal" required placeholder="249" {...field("price")} />
+              <Input
+                id="dish-price"
+                inputMode="decimal"
+                required
+                placeholder="249"
+                {...field("price")}
+              />
             </div>
           </div>
           <div className="space-y-1.5">
@@ -449,7 +510,10 @@ export function RestaurantOrders({ restaurantId }: { restaurantId: string }) {
 
   const move = useMutation({
     mutationFn: async (input: { id: string; status: OrderStatus }) => {
-      const { error } = await supabase.rpc("update_order_status", { p_order_id: input.id, p_status: input.status });
+      const { error } = await supabase.rpc("update_order_status", {
+        p_order_id: input.id,
+        p_status: input.status,
+      });
       if (error) throw new Error(error.message);
     },
     onSuccess: async () => {
@@ -478,8 +542,11 @@ export function RestaurantOrders({ restaurantId }: { restaurantId: string }) {
             #{order.id.slice(0, 8).toUpperCase()} · {order.customer_name}
           </p>
           <p className="text-sm text-muted-foreground">
-            {new Date(order.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })} ·{" "}
-            {formatINR(order.total_paise)}
+            {new Date(order.created_at).toLocaleString([], {
+              dateStyle: "medium",
+              timeStyle: "short",
+            })}{" "}
+            · {formatINR(order.total_paise)}
           </p>
         </div>
         <StatusBadge status={order.status} />

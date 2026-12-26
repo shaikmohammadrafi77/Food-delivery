@@ -188,11 +188,16 @@ function RestaurantPage() {
                               )}
                               <p className="mt-1 text-sm font-semibold text-primary">
                                 {formatINR(item.price_paise)}
-                                {(item.price_source === "estimate" || item.price_source === "review") && (
-                                  <span className="ml-2 font-medium text-muted-foreground">Estimated price</span>
+                                {(item.price_source === "estimate" ||
+                                  item.price_source === "review") && (
+                                  <span className="ml-2 font-medium text-muted-foreground">
+                                    Estimated price
+                                  </span>
                                 )}
                                 {item.price_source === "regional_reference" && (
-                                  <span className="ml-2 font-medium text-muted-foreground">Price from a nearby outlet</span>
+                                  <span className="ml-2 font-medium text-muted-foreground">
+                                    Price from a nearby outlet
+                                  </span>
                                 )}
                               </p>
                             </div>

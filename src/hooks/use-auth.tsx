@@ -38,7 +38,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<AppRole | null> => {
       if (!userId) return null;
-      const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", userId);
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", userId);
       if (error) throw error;
       const roles = data.map((row) => row.role);
       return ROLE_PRIORITY.find((role) => roles.includes(role)) ?? null;

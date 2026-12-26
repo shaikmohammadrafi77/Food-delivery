@@ -15,7 +15,10 @@ export function StatusBadge({ status }: { status: OrderStatus }) {
         status === "delivered" && "bg-success text-success-foreground",
         status === "cancelled" && "bg-destructive text-destructive-foreground",
         status === "pending" && "bg-accent text-accent-foreground",
-        status !== "delivered" && status !== "cancelled" && status !== "pending" && "bg-primary text-primary-foreground",
+        status !== "delivered" &&
+          status !== "cancelled" &&
+          status !== "pending" &&
+          "bg-primary text-primary-foreground",
       )}
     >
       {STATUS_LABELS[status]}
@@ -54,7 +57,12 @@ export function OrderTracker({ status }: { status: OrderStatus }) {
                 <span className={cn("my-1 h-6 w-0.5", done ? "bg-success" : "bg-border")} />
               )}
             </div>
-            <p className={cn("pt-1 text-sm", active ? "font-semibold" : done ? "text-foreground" : "text-muted-foreground")}>
+            <p
+              className={cn(
+                "pt-1 text-sm",
+                active ? "font-semibold" : done ? "text-foreground" : "text-muted-foreground",
+              )}
+            >
               {STATUS_LABELS[step]}
             </p>
           </li>
@@ -85,7 +93,10 @@ export function QuantityStepper({
       >
         <Minus />
       </Button>
-      <span className="w-6 text-center text-sm font-semibold tabular-nums" aria-label={`${label} quantity`}>
+      <span
+        className="w-6 text-center text-sm font-semibold tabular-nums"
+        aria-label={`${label} quantity`}
+      >
         {quantity}
       </span>
       <Button
@@ -103,20 +114,40 @@ export function QuantityStepper({
   );
 }
 
-export function PageShell({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <main className={cn("mx-auto w-full max-w-6xl px-4 py-8 sm:py-10", className)}>{children}</main>;
+export function PageShell({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <main className={cn("mx-auto w-full max-w-6xl px-4 py-8 sm:py-10", className)}>{children}</main>
+  );
 }
 
 export function Notice({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-dashed bg-card px-6 py-12 text-center">
       <h2 className="text-xl font-semibold">{title}</h2>
-      {children && <div className="mx-auto mt-2 max-w-md space-y-4 text-sm text-muted-foreground">{children}</div>}
+      {children && (
+        <div className="mx-auto mt-2 max-w-md space-y-4 text-sm text-muted-foreground">
+          {children}
+        </div>
+      )}
     </div>
   );
 }
 
-export function TotalsRows({ subtotal, fee, total }: { subtotal: number; fee: number; total: number }) {
+export function TotalsRows({
+  subtotal,
+  fee,
+  total,
+}: {
+  subtotal: number;
+  fee: number;
+  total: number;
+}) {
   return (
     <dl className="space-y-2 text-sm">
       <div className="flex justify-between">
@@ -134,4 +165,3 @@ export function TotalsRows({ subtotal, fee, total }: { subtotal: number; fee: nu
     </dl>
   );
 }
-
