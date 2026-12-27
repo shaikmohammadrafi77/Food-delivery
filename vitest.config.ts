@@ -10,6 +10,7 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     coverage: {
+      enabled: true,
       provider: "v8",
       reporter: ["text", "lcov"],
     },
