@@ -86,7 +86,6 @@ pipeline {
         failure {
             echo 'CI pipeline failed. Please check the Jenkins console output.'
         }
-
         always {
             echo 'GoodFood Delivery pipeline execution finished.'
         }
