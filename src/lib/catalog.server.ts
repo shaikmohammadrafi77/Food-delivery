@@ -67,10 +67,10 @@ export async function fetchRestaurants(filters: RestaurantFilters) {
 
   return {
     restaurants: list,
-    cuisines: [...new Set(cuisines.map((row) => row.cuisine))].sort(),
+    cuisines: [...new Set(cuisines.map((row) => row.cuisine))].sort((a, b) => a.localeCompare(b)),
     cities: [
       ...new Set(cuisines.flatMap((row) => (row.location_area ? [row.location_area] : []))),
-    ].sort(),
+    ].sort((a, b) => a.localeCompare(b)),
   };
 }
 
