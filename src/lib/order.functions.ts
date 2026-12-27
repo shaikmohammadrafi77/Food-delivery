@@ -33,9 +33,7 @@ export const getMyOrders = createServerFn({ method: "GET" })
       status: String(row.status) as OrderStatus,
       total_paise: Number(row.total_paise),
       created_at: dateValue(row.created_at),
-      restaurants: row.restaurant_name
-        ? { name: String(row.restaurant_name) }
-        : null,
+      restaurants: row.restaurant_name ? { name: String(row.restaurant_name) } : null,
     }));
   });
 
@@ -76,9 +74,7 @@ export const getCustomerOrder = createServerFn({ method: "GET" })
       delivery_address: String(row.delivery_address),
       notes: String(row.notes ?? ""),
       created_at: dateValue(row.created_at),
-      restaurants: row.restaurant_name
-        ? { name: String(row.restaurant_name) }
-        : null,
+      restaurants: row.restaurant_name ? { name: String(row.restaurant_name) } : null,
       order_items: items.map((item) => ({
         id: String(item.id),
         name: String(item.name),

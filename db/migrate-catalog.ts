@@ -1,10 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import mysql from "mysql2/promise";
 
-const supabase = createClient(
-  process.env.SUPABASE_URL!,
-  process.env.SUPABASE_PUBLISHABLE_KEY!
-);
+const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!);
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -16,7 +13,7 @@ const pool = mysql.createPool({
 });
 
 async function fetchAll(table: "restaurants" | "menu_items") {
-  const rows: any[] = [];
+  const rows: Record<string, unknown>[] = [];
   for (let offset = 0; ; offset += 500) {
     const { data, error } = await supabase
       .from(table)
@@ -24,7 +21,7 @@ async function fetchAll(table: "restaurants" | "menu_items") {
       .range(offset, offset + 499);
 
     if (error) throw new Error(`${table}: ${error.message}`);
-    rows.push(...(data || []));
+    rows.push(...((data || []) as Record<string, unknown>[]));
     if (!data || data.length < 500) break;
   }
   return rows;
@@ -58,12 +55,23 @@ async function main() {
         location_area=VALUES(location_area), is_verified=VALUES(is_verified),
         is_active=VALUES(is_active), updated_at=VALUES(updated_at)`,
         [
-          r.id, r.owner_id, r.name, r.description, r.cuisine, r.address,
-          r.image_url, r.delivery_fee_cents ?? 299,
-          r.delivery_fee_paise ?? 4900, r.prep_minutes ?? 30,
-          r.is_open ?? true, r.location_area, r.is_verified ?? true,
-          r.is_active ?? true, r.created_at, r.updated_at
-        ]
+          r.id,
+          r.owner_id,
+          r.name,
+          r.description,
+          r.cuisine,
+          r.address,
+          r.image_url,
+          r.delivery_fee_cents ?? 299,
+          r.delivery_fee_paise ?? 4900,
+          r.prep_minutes ?? 30,
+          r.is_open ?? true,
+          r.location_area,
+          r.is_verified ?? true,
+          r.is_active ?? true,
+          r.created_at,
+          r.updated_at,
+        ],
       );
     }
 
@@ -82,11 +90,21 @@ async function main() {
         spice_level=VALUES(spice_level), image_url=VALUES(image_url),
         price_source=VALUES(price_source), updated_at=VALUES(updated_at)`,
         [
-          m.id, m.restaurant_id, m.name, m.description, m.category,
-          m.price_cents ?? 0, m.price_paise ?? 100,
-          m.is_available ?? true, m.is_veg, m.spice_level,
-          m.image_url, m.price_source, m.created_at, m.updated_at
-        ]
+          m.id,
+          m.restaurant_id,
+          m.name,
+          m.description,
+          m.category,
+          m.price_cents ?? 0,
+          m.price_paise ?? 100,
+          m.is_available ?? true,
+          m.is_veg,
+          m.spice_level,
+          m.image_url,
+          m.price_source,
+          m.created_at,
+          m.updated_at,
+        ],
       );
     }
 

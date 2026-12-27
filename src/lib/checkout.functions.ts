@@ -14,33 +14,36 @@ export const getCheckoutProfile = createServerFn({ method: "GET" })
     );
 
     const profile = rows[0];
-    return profile
-      ? { full_name: String(profile.full_name), phone: String(profile.phone) }
-      : null;
+    return profile ? { full_name: String(profile.full_name), phone: String(profile.phone) } : null;
   });
 
-const orderInput = z.object({
-  restaurantId: z.string().uuid(),
-  items: z.array(
-    z.object({
-      menuItemId: z.string().uuid(),
-      quantity: z.number().int().min(1).max(20),
-    }),
-  ).min(1).max(50),
-  name: z.string().trim().min(1).max(120),
-  phone: z.string().trim().min(5).max(30),
-  address: z.string().trim().min(5).max(300),
-  notes: z.string().trim().max(500).default(""),
-}).superRefine((value, ctx) => {
-  const ids = value.items.map((item) => item.menuItemId);
-  if (new Set(ids).size !== ids.length) {
-    ctx.addIssue({
-      code: "custom",
-      message: "Duplicate menu items are not allowed",
-      path: ["items"],
-    });
-  }
-});
+const orderInput = z
+  .object({
+    restaurantId: z.string().uuid(),
+    items: z
+      .array(
+        z.object({
+          menuItemId: z.string().uuid(),
+          quantity: z.number().int().min(1).max(20),
+        }),
+      )
+      .min(1)
+      .max(50),
+    name: z.string().trim().min(1).max(120),
+    phone: z.string().trim().min(5).max(30),
+    address: z.string().trim().min(5).max(300),
+    notes: z.string().trim().max(500).default(""),
+  })
+  .superRefine((value, ctx) => {
+    const ids = value.items.map((item) => item.menuItemId);
+    if (new Set(ids).size !== ids.length) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Duplicate menu items are not allowed",
+        path: ["items"],
+      });
+    }
+  });
 
 export const createCustomerOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -78,19 +81,13 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
         throw new Error("One or more menu items no longer exist");
       }
 
-      const menuById = new Map(
-        menuRows.map((item) => [String(item.id), item]),
-      );
+      const menuById = new Map(menuRows.map((item) => [String(item.id), item]));
 
       let subtotalPaise = 0;
 
       for (const requested of data.items) {
         const item = menuById.get(requested.menuItemId);
-        if (
-          !item ||
-          String(item.restaurant_id) !== data.restaurantId ||
-          !item.is_available
-        ) {
+        if (!item || String(item.restaurant_id) !== data.restaurantId || !item.is_available) {
           throw new Error("A selected menu item is unavailable");
         }
 
@@ -105,10 +102,7 @@ export const createCustomerOrder = createServerFn({ method: "POST" })
       const deliveryFeePaise = Number(restaurant.delivery_fee_paise);
       const totalPaise = subtotalPaise + deliveryFeePaise;
 
-      if (
-        !Number.isSafeInteger(subtotalPaise) ||
-        !Number.isSafeInteger(totalPaise)
-      ) {
+      if (!Number.isSafeInteger(subtotalPaise) || !Number.isSafeInteger(totalPaise)) {
         throw new Error("Order total is invalid");
       }
 

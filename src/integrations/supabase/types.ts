@@ -1,333 +1,327 @@
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[]
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "17.2"
-  }
+    PostgrestVersion: "17.2";
+  };
   public: {
     Tables: {
       menu_items: {
         Row: {
-          category: string
-          created_at: string
-          description: string
-          id: string
-          image_url: string | null
-          is_available: boolean
-          is_veg: boolean | null
-          name: string
-          price_cents: number
-          price_paise: number
-          price_source: string | null
-          restaurant_id: string
-          spice_level: number | null
-          updated_at: string
-        }
-        ComputedFields: never
+          category: string;
+          created_at: string;
+          description: string;
+          id: string;
+          image_url: string | null;
+          is_available: boolean;
+          is_veg: boolean | null;
+          name: string;
+          price_cents: number;
+          price_paise: number;
+          price_source: string | null;
+          restaurant_id: string;
+          spice_level: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
         Insert: {
-          category?: string
-          created_at?: string
-          description?: string
-          id?: string
-          image_url?: string | null
-          is_available?: boolean
-          is_veg?: boolean | null
-          name: string
-          price_cents?: number
-          price_paise?: number
-          price_source?: string | null
-          restaurant_id: string
-          spice_level?: number | null
-          updated_at?: string
-        }
+          category?: string;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          image_url?: string | null;
+          is_available?: boolean;
+          is_veg?: boolean | null;
+          name: string;
+          price_cents?: number;
+          price_paise?: number;
+          price_source?: string | null;
+          restaurant_id: string;
+          spice_level?: number | null;
+          updated_at?: string;
+        };
         Update: {
-          category?: string
-          created_at?: string
-          description?: string
-          id?: string
-          image_url?: string | null
-          is_available?: boolean
-          is_veg?: boolean | null
-          name?: string
-          price_cents?: number
-          price_paise?: number
-          price_source?: string | null
-          restaurant_id?: string
-          spice_level?: number | null
-          updated_at?: string
-        }
+          category?: string;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          image_url?: string | null;
+          is_available?: boolean;
+          is_veg?: boolean | null;
+          name?: string;
+          price_cents?: number;
+          price_paise?: number;
+          price_source?: string | null;
+          restaurant_id?: string;
+          spice_level?: number | null;
+          updated_at?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "menu_items_restaurant_id_fkey"
-            columns: ["restaurant_id"]
-            isOneToOne: false
-            referencedRelation: "restaurants"
-            referencedColumns: ["id"]
+            foreignKeyName: "menu_items_restaurant_id_fkey";
+            columns: ["restaurant_id"];
+            isOneToOne: false;
+            referencedRelation: "restaurants";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       order_items: {
         Row: {
-          id: string
-          menu_item_id: string | null
-          name: string
-          order_id: string
-          quantity: number
-          unit_price_cents: number
-          unit_price_paise: number
-        }
-        ComputedFields: never
+          id: string;
+          menu_item_id: string | null;
+          name: string;
+          order_id: string;
+          quantity: number;
+          unit_price_cents: number;
+          unit_price_paise: number;
+        };
+        ComputedFields: never;
         Insert: {
-          id?: string
-          menu_item_id?: string | null
-          name: string
-          order_id: string
-          quantity: number
-          unit_price_cents?: number
-          unit_price_paise?: number
-        }
+          id?: string;
+          menu_item_id?: string | null;
+          name: string;
+          order_id: string;
+          quantity: number;
+          unit_price_cents?: number;
+          unit_price_paise?: number;
+        };
         Update: {
-          id?: string
-          menu_item_id?: string | null
-          name?: string
-          order_id?: string
-          quantity?: number
-          unit_price_cents?: number
-          unit_price_paise?: number
-        }
+          id?: string;
+          menu_item_id?: string | null;
+          name?: string;
+          order_id?: string;
+          quantity?: number;
+          unit_price_cents?: number;
+          unit_price_paise?: number;
+        };
         Relationships: [
           {
-            foreignKeyName: "order_items_menu_item_id_fkey"
-            columns: ["menu_item_id"]
-            isOneToOne: false
-            referencedRelation: "menu_items"
-            referencedColumns: ["id"]
+            foreignKeyName: "order_items_menu_item_id_fkey";
+            columns: ["menu_item_id"];
+            isOneToOne: false;
+            referencedRelation: "menu_items";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "order_items_order_id_fkey"
-            columns: ["order_id"]
-            isOneToOne: false
-            referencedRelation: "orders"
-            referencedColumns: ["id"]
+            foreignKeyName: "order_items_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       orders: {
         Row: {
-          created_at: string
-          customer_id: string
-          customer_name: string
-          customer_phone: string
-          delivery_address: string
-          delivery_fee_cents: number
-          delivery_fee_paise: number
-          id: string
-          notes: string
-          restaurant_id: string
-          status: Database["public"]["Enums"]["order_status"]
-          subtotal_cents: number
-          subtotal_paise: number
-          total_cents: number
-          total_paise: number
-          updated_at: string
-        }
-        ComputedFields: never
+          created_at: string;
+          customer_id: string;
+          customer_name: string;
+          customer_phone: string;
+          delivery_address: string;
+          delivery_fee_cents: number;
+          delivery_fee_paise: number;
+          id: string;
+          notes: string;
+          restaurant_id: string;
+          status: Database["public"]["Enums"]["order_status"];
+          subtotal_cents: number;
+          subtotal_paise: number;
+          total_cents: number;
+          total_paise: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
         Insert: {
-          created_at?: string
-          customer_id: string
-          customer_name: string
-          customer_phone: string
-          delivery_address: string
-          delivery_fee_cents?: number
-          delivery_fee_paise?: number
-          id?: string
-          notes?: string
-          restaurant_id: string
-          status?: Database["public"]["Enums"]["order_status"]
-          subtotal_cents?: number
-          subtotal_paise?: number
-          total_cents?: number
-          total_paise?: number
-          updated_at?: string
-        }
+          created_at?: string;
+          customer_id: string;
+          customer_name: string;
+          customer_phone: string;
+          delivery_address: string;
+          delivery_fee_cents?: number;
+          delivery_fee_paise?: number;
+          id?: string;
+          notes?: string;
+          restaurant_id: string;
+          status?: Database["public"]["Enums"]["order_status"];
+          subtotal_cents?: number;
+          subtotal_paise?: number;
+          total_cents?: number;
+          total_paise?: number;
+          updated_at?: string;
+        };
         Update: {
-          created_at?: string
-          customer_id?: string
-          customer_name?: string
-          customer_phone?: string
-          delivery_address?: string
-          delivery_fee_cents?: number
-          delivery_fee_paise?: number
-          id?: string
-          notes?: string
-          restaurant_id?: string
-          status?: Database["public"]["Enums"]["order_status"]
-          subtotal_cents?: number
-          subtotal_paise?: number
-          total_cents?: number
-          total_paise?: number
-          updated_at?: string
-        }
+          created_at?: string;
+          customer_id?: string;
+          customer_name?: string;
+          customer_phone?: string;
+          delivery_address?: string;
+          delivery_fee_cents?: number;
+          delivery_fee_paise?: number;
+          id?: string;
+          notes?: string;
+          restaurant_id?: string;
+          status?: Database["public"]["Enums"]["order_status"];
+          subtotal_cents?: number;
+          subtotal_paise?: number;
+          total_cents?: number;
+          total_paise?: number;
+          updated_at?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "orders_restaurant_id_fkey"
-            columns: ["restaurant_id"]
-            isOneToOne: false
-            referencedRelation: "restaurants"
-            referencedColumns: ["id"]
+            foreignKeyName: "orders_restaurant_id_fkey";
+            columns: ["restaurant_id"];
+            isOneToOne: false;
+            referencedRelation: "restaurants";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       profiles: {
         Row: {
-          created_at: string
-          full_name: string
-          id: string
-          phone: string
-          updated_at: string
-        }
-        ComputedFields: never
+          created_at: string;
+          full_name: string;
+          id: string;
+          phone: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
         Insert: {
-          created_at?: string
-          full_name?: string
-          id: string
-          phone?: string
-          updated_at?: string
-        }
+          created_at?: string;
+          full_name?: string;
+          id: string;
+          phone?: string;
+          updated_at?: string;
+        };
         Update: {
-          created_at?: string
-          full_name?: string
-          id?: string
-          phone?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
+          created_at?: string;
+          full_name?: string;
+          id?: string;
+          phone?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       restaurants: {
         Row: {
-          address: string
-          created_at: string
-          cuisine: string
-          delivery_fee_cents: number
-          delivery_fee_paise: number
-          description: string
-          id: string
-          image_url: string | null
-          is_active: boolean
-          is_open: boolean
-          is_verified: boolean
-          location_area: string | null
-          name: string
-          owner_id: string | null
-          prep_minutes: number
-          updated_at: string
-        }
-        ComputedFields: never
+          address: string;
+          created_at: string;
+          cuisine: string;
+          delivery_fee_cents: number;
+          delivery_fee_paise: number;
+          description: string;
+          id: string;
+          image_url: string | null;
+          is_active: boolean;
+          is_open: boolean;
+          is_verified: boolean;
+          location_area: string | null;
+          name: string;
+          owner_id: string | null;
+          prep_minutes: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
         Insert: {
-          address?: string
-          created_at?: string
-          cuisine?: string
-          delivery_fee_cents?: number
-          delivery_fee_paise?: number
-          description?: string
-          id?: string
-          image_url?: string | null
-          is_active?: boolean
-          is_open?: boolean
-          is_verified?: boolean
-          location_area?: string | null
-          name: string
-          owner_id?: string | null
-          prep_minutes?: number
-          updated_at?: string
-        }
+          address?: string;
+          created_at?: string;
+          cuisine?: string;
+          delivery_fee_cents?: number;
+          delivery_fee_paise?: number;
+          description?: string;
+          id?: string;
+          image_url?: string | null;
+          is_active?: boolean;
+          is_open?: boolean;
+          is_verified?: boolean;
+          location_area?: string | null;
+          name: string;
+          owner_id?: string | null;
+          prep_minutes?: number;
+          updated_at?: string;
+        };
         Update: {
-          address?: string
-          created_at?: string
-          cuisine?: string
-          delivery_fee_cents?: number
-          delivery_fee_paise?: number
-          description?: string
-          id?: string
-          image_url?: string | null
-          is_active?: boolean
-          is_open?: boolean
-          is_verified?: boolean
-          location_area?: string | null
-          name?: string
-          owner_id?: string | null
-          prep_minutes?: number
-          updated_at?: string
-        }
-        Relationships: []
-      }
+          address?: string;
+          created_at?: string;
+          cuisine?: string;
+          delivery_fee_cents?: number;
+          delivery_fee_paise?: number;
+          description?: string;
+          id?: string;
+          image_url?: string | null;
+          is_active?: boolean;
+          is_open?: boolean;
+          is_verified?: boolean;
+          location_area?: string | null;
+          name?: string;
+          owner_id?: string | null;
+          prep_minutes?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       user_roles: {
         Row: {
-          id: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
-        ComputedFields: never
+          id: string;
+          role: Database["public"]["Enums"]["app_role"];
+          user_id: string;
+        };
+        ComputedFields: never;
         Insert: {
-          id?: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
+          id?: string;
+          role: Database["public"]["Enums"]["app_role"];
+          user_id: string;
+        };
         Update: {
-          id?: string
-          role?: Database["public"]["Enums"]["app_role"]
-          user_id?: string
-        }
-        Relationships: []
-      }
-    }
+          id?: string;
+          role?: Database["public"]["Enums"]["app_role"];
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+    };
     Views: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     Functions: {
       choose_role: {
         Args: {
-          p_full_name?: string
-          p_role: Database["public"]["Enums"]["app_role"]
-        }
-        Returns: Database["public"]["Enums"]["app_role"]
-      }
+          p_full_name?: string;
+          p_role: Database["public"]["Enums"]["app_role"];
+        };
+        Returns: Database["public"]["Enums"]["app_role"];
+      };
       has_role: {
         Args: {
-          _role: Database["public"]["Enums"]["app_role"]
-          _user_id: string
-        }
-        Returns: boolean
-      }
+          _role: Database["public"]["Enums"]["app_role"];
+          _user_id: string;
+        };
+        Returns: boolean;
+      };
       place_order: {
         Args: {
-          p_customer_name: string
-          p_customer_phone: string
-          p_delivery_address: string
-          p_items: Json
-          p_notes?: string
-          p_restaurant_id: string
-        }
-        Returns: string
-      }
+          p_customer_name: string;
+          p_customer_phone: string;
+          p_delivery_address: string;
+          p_items: Json;
+          p_notes?: string;
+          p_restaurant_id: string;
+        };
+        Returns: string;
+      };
       update_order_status: {
         Args: {
-          p_order_id: string
-          p_status: Database["public"]["Enums"]["order_status"]
-        }
-        Returns: Database["public"]["Enums"]["order_status"]
-      }
-    }
+          p_order_id: string;
+          p_status: Database["public"]["Enums"]["order_status"];
+        };
+        Returns: Database["public"]["Enums"]["order_status"];
+      };
+    };
     Enums: {
-      app_role: "customer" | "restaurant" | "driver" | "admin"
+      app_role: "customer" | "restaurant" | "driver" | "admin";
       order_status:
         | "pending"
         | "accepted"
@@ -335,130 +329,124 @@ export type Database = {
         | "ready"
         | "out_for_delivery"
         | "delivered"
-        | "cancelled"
-    }
+        | "cancelled";
+    };
     CompositeTypes: {
-      [_ in never]: never
-    }
-  }
-}
+      [_ in never]: never;
+    };
+  };
+};
 
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R
+      Row: infer R;
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
       }
       ? R
       : never
-    : never
+    : never;
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I
+      Insert: infer I;
     }
     ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I
+        Insert: infer I;
       }
       ? I
       : never
-    : never
+    : never;
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U
+      Update: infer U;
     }
     ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U
+        Update: infer U;
       }
       ? U
       : never
-    : never
+    : never;
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema["Enums"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
   EnumName extends (DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never
+    : never;
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema["CompositeTypes"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never
+    : never;
 
 export const Constants = {
   public: {
@@ -475,4 +463,4 @@ export const Constants = {
       ],
     },
   },
-} as const
+} as const;

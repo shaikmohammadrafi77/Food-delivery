@@ -2,10 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { RowDataPacket } from "mysql2";
 
 import pool from "@/lib/db.server";
-import {
-  RESTAURANT_LIST_LIMIT,
-  restaurantsApiResponse,
-} from "@/lib/catalog.server";
+import { RESTAURANT_LIST_LIMIT, restaurantsApiResponse } from "@/lib/catalog.server";
 
 interface ApiBody {
   count: number;
@@ -37,8 +34,7 @@ async function get(query: string): Promise<ApiBody> {
   return (await response.json()) as ApiBody;
 }
 
-const names = (body: ApiBody) =>
-  body.restaurants.map((restaurant) => restaurant.name).sort();
+const names = (body: ApiBody) => body.restaurants.map((restaurant) => restaurant.name).sort();
 
 describe("GET /api/restaurants cuisine filter", () => {
   it("returns all 12 Andhra restaurants", async () => {
@@ -64,12 +60,8 @@ describe("GET /api/restaurants cuisine filter", () => {
   });
 
   it("ignores the casing of the cuisine", async () => {
-    expect(names(await get("?cuisine=karnataka"))).toEqual(
-      names(await get("?cuisine=KARNATAKA")),
-    );
-    expect(names(await get("?cuisine=andhra"))).toEqual(
-      names(await get("?cuisine=Andhra")),
-    );
+    expect(names(await get("?cuisine=karnataka"))).toEqual(names(await get("?cuisine=KARNATAKA")));
+    expect(names(await get("?cuisine=andhra"))).toEqual(names(await get("?cuisine=Andhra")));
   });
 
   it("does not cut the full list short", async () => {
@@ -107,16 +99,10 @@ describe("GET /api/restaurants city filter", () => {
     "TFC Fried Chicken",
   ];
 
-  const KALIKIRI = [
-    ...KALIKIRI_ANDHRA,
-    "Romantic Family Restaurant",
-    "Ruchi Restaurant",
-  ].sort();
+  const KALIKIRI = [...KALIKIRI_ANDHRA, "Romantic Family Restaurant", "Ruchi Restaurant"].sort();
 
   it("returns only the Kalikiri restaurants for cuisine=Andhra&city=Kalikiri", async () => {
-    expect(names(await get("?cuisine=Andhra&city=Kalikiri"))).toEqual(
-      KALIKIRI_ANDHRA,
-    );
+    expect(names(await get("?cuisine=Andhra&city=Kalikiri"))).toEqual(KALIKIRI_ANDHRA);
   });
 
   it("returns all six Kalikiri restaurants for city=Kalikiri", async () => {
@@ -133,9 +119,7 @@ describe("GET /api/restaurants city filter", () => {
 
   it("shows every city when no city is given", async () => {
     const all = names(await get("?cuisine=Andhra"));
-    expect(all).toEqual(
-      expect.arrayContaining([...KALIKIRI_ANDHRA, "Godavari Ruchulu"]),
-    );
+    expect(all).toEqual(expect.arrayContaining([...KALIKIRI_ANDHRA, "Godavari Ruchulu"]));
   });
 });
 
@@ -184,10 +168,7 @@ describe("Kalikiri restaurants", () => {
 
   it("lists Swagath as verified and the other five Kalikiri restaurants as unverified", async () => {
     const flags = Object.fromEntries(
-      (await kalikiri()).map((restaurant) => [
-        restaurant.name,
-        restaurant.is_verified,
-      ]),
+      (await kalikiri()).map((restaurant) => [restaurant.name, restaurant.is_verified]),
     );
 
     expect(flags).toEqual({
@@ -200,10 +181,7 @@ describe("Kalikiri restaurants", () => {
     const rows = await kalikiri();
 
     for (const name of UNVERIFIED) {
-      expect(
-        rows.find((row) => row.name === name)?.menu_items,
-        name,
-      ).toEqual([]);
+      expect(rows.find((row) => row.name === name)?.menu_items, name).toEqual([]);
     }
   });
 
@@ -240,9 +218,7 @@ describe("Kalikiri restaurants", () => {
       },
     ]);
 
-    expect(
-      swagath?.menu_items.some((item) => /pepper chicken/i.test(item.name)),
-    ).toBe(false);
+    expect(swagath?.menu_items.some((item) => /pepper chicken/i.test(item.name))).toBe(false);
 
     expect(swagath?.menu_items).toHaveLength(19);
   });
@@ -267,9 +243,7 @@ describe("Kalikiri restaurants", () => {
   });
 
   const price = async (restaurantName: string, itemName: string) => {
-    const restaurant = (await kalikiri()).find(
-      (row) => row.name === restaurantName,
-    );
+    const restaurant = (await kalikiri()).find((row) => row.name === restaurantName);
 
     return restaurant?.menu_items
       .filter((item) => item.name === itemName)
@@ -277,12 +251,9 @@ describe("Kalikiri restaurants", () => {
   };
 
   it("prices Swagath's Tandoori Chicken (full) at 48000 paise", async () => {
-    expect(
-      await price(
-        "Swagath Multicuisine Restaurant A/C",
-        "Tandoori Chicken (full)",
-      ),
-    ).toEqual([48000]);
+    expect(await price("Swagath Multicuisine Restaurant A/C", "Tandoori Chicken (full)")).toEqual([
+      48000,
+    ]);
   });
 
   it("tags Swagath's range midpoints as estimates and its fixed prices as menu prices", async () => {
@@ -309,27 +280,19 @@ describe("Kalikiri restaurants", () => {
   });
 
   it("keeps every Kalikiri price between 4500 and 60000 paise, with its source recorded", async () => {
-    const items = (await kalikiri()).flatMap(
-      (restaurant) => restaurant.menu_items,
-    );
+    const items = (await kalikiri()).flatMap((restaurant) => restaurant.menu_items);
 
     expect(items).toHaveLength(19);
 
     for (const item of items) {
-      expect(item.price_paise).toBeGreaterThanOrEqual(
-        KALIKIRI_MIN_PRICE_PAISE,
-      );
-      expect(item.price_paise).toBeLessThanOrEqual(
-        KALIKIRI_MAX_PRICE_PAISE,
-      );
+      expect(item.price_paise).toBeGreaterThanOrEqual(KALIKIRI_MIN_PRICE_PAISE);
+      expect(item.price_paise).toBeLessThanOrEqual(KALIKIRI_MAX_PRICE_PAISE);
       expect(["menu", "estimate"]).toContain(item.price_source);
     }
   });
 
   it("marks every chicken and egg dish as non-veg", async () => {
-    const items = (await kalikiri()).flatMap(
-      (restaurant) => restaurant.menu_items,
-    );
+    const items = (await kalikiri()).flatMap((restaurant) => restaurant.menu_items);
 
     for (const item of items) {
       if (/chicken|egg|kabab|wings|bucket|krisper|tikka/i.test(item.name)) {
@@ -337,19 +300,8 @@ describe("Kalikiri restaurants", () => {
       }
     }
 
-    const veg = [
-      ...new Set(
-        items
-          .filter((item) => item.is_veg)
-          .map((item) => item.name),
-      ),
-    ].sort();
+    const veg = [...new Set(items.filter((item) => item.is_veg).map((item) => item.name))].sort();
 
-    expect(veg).toEqual([
-      "Ghee Rice",
-      "Gobi Rice",
-      "Jeera Rice",
-      "Veg Fried Rice",
-    ]);
+    expect(veg).toEqual(["Ghee Rice", "Gobi Rice", "Jeera Rice", "Veg Fried Rice"]);
   });
 });

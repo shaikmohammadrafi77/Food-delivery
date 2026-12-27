@@ -41,8 +41,7 @@ function OrderPage() {
     queryKey: ["orders", "detail", orderId],
     refetchInterval: (query) =>
       query.state.data && isActiveStatus(query.state.data.status) ? 5_000 : false,
-    queryFn: () =>
-      UUID.test(orderId) ? getCustomerOrder({ data: { orderId } }) : null,
+    queryFn: () => (UUID.test(orderId) ? getCustomerOrder({ data: { orderId } }) : null),
   });
 
   const cancel = useMutation({

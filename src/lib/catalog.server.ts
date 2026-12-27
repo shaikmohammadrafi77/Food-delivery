@@ -55,21 +55,21 @@ export async function fetchRestaurants(filters: RestaurantFilters) {
      WHERE ${conditions.join(" AND ")}
      ORDER BY name, id
      LIMIT ${RESTAURANT_LIST_LIMIT}`,
-    values
+    values,
   );
 
   const [cuisines] = await pool.execute<CuisineRow[]>(
     `SELECT DISTINCT cuisine, location_area
      FROM restaurants
      WHERE is_active = TRUE
-     LIMIT 1000`
+     LIMIT 1000`,
   );
 
   return {
     restaurants: list,
     cuisines: [...new Set(cuisines.map((row) => row.cuisine))].sort(),
     cities: [
-      ...new Set(cuisines.flatMap((row) => row.location_area ? [row.location_area] : []))
+      ...new Set(cuisines.flatMap((row) => (row.location_area ? [row.location_area] : []))),
     ].sort(),
   };
 }
@@ -80,7 +80,7 @@ export async function fetchRestaurant(id: string) {
      FROM restaurants
      WHERE id = ? AND is_active = TRUE
      LIMIT 1`,
-    [id]
+    [id],
   );
 
   if (!restaurants.length) return null;
@@ -92,7 +92,7 @@ export async function fetchRestaurant(id: string) {
      WHERE restaurant_id = ?
      ORDER BY category, name, id
      LIMIT 500`,
-    [id]
+    [id],
   );
 
   return { restaurant: restaurants[0], items };
