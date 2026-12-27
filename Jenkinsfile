@@ -39,7 +39,9 @@ pipeline {
                     string(credentialsId: 'foodeye-db-user', variable: 'DB_USER'),
                     string(credentialsId: 'foodeye-db-password', variable: 'DB_PASSWORD')
                 ]) {
-                    sh 'node ./node_modules/vitest/vitest.mjs run'
+                    withEnv(['DB_SSL_CA_PATH=/etc/ssl/certs/aws-rds-global-bundle.pem']) {
+                        sh 'node ./node_modules/vitest/vitest.mjs run'
+                    }
                 }
             }
         }
