@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -7,6 +6,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Checking out Food Delivery source code'
@@ -16,12 +16,14 @@ pipeline {
 
         stage('Check Bun') {
             steps {
+                echo 'Checking Bun installation'
                 sh 'bun --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
+                echo 'Installing project dependencies'
                 sh 'bun install --frozen-lockfile'
             }
         }
@@ -46,6 +48,7 @@ pipeline {
 
         stage('Lint') {
             steps {
+                echo 'Running ESLint'
                 sh 'bun run lint'
             }
         }
@@ -88,12 +91,14 @@ pipeline {
                         set +x
                         set -eu
 
-                        echo "Deploying application to /opt/foodebe"
+                        echo "Deploying Food Delivery application"
 
                         test -f .output/server/index.mjs
 
                         mkdir -p /opt/foodebe
+
                         rm -rf /opt/foodebe/.output
+
                         cp -a .output /opt/foodebe/
 
                         python3 - <<'PY'
@@ -110,17 +115,21 @@ keys = [
 with open("/opt/foodebe/.env.production", "w") as f:
     for key in keys:
         value = os.environ[key]
+
         if "\\n" in value or "\\r" in value:
             raise ValueError("Invalid newline in " + key)
+
         value = value.replace("\\\\", "\\\\\\\\").replace('"', '\\\\"')
+
         f.write(key + '="' + value + '"\\n')
+
     f.write('DB_SSL_CA_PATH="/etc/ssl/certs/aws-rds-global-bundle.pem"\\n')
 PY
 
                         chmod 600 /opt/foodebe/.env.production
                         chown jenkins:jenkins /opt/foodebe/.env.production
 
-                        echo "Deployment files copied successfully"
+                        echo "Deployment completed"
                     '''
                 }
             }
@@ -128,21 +137,25 @@ PY
 
         stage('Restart Application') {
             steps {
+                echo 'Restarting Food Delivery service'
+
                 sh '''
                     sudo /usr/bin/systemctl restart foodebe.service
-                    sudo /usr/bin/systemctl status foodebe.service --no-pager
+
+                    sudo /usr/bin/systemctl status foodebe.service
                 '''
             }
         }
 
         stage('Health Check') {
             steps {
-                sh '''
-                    echo "Checking Food Delivery application"
+                echo 'Checking application health'
 
+                sh '''
                     for i in $(seq 1 12); do
+
                         if curl -fsS http://127.0.0.1:3000/ -o /dev/null; then
-                            echo "Application is healthy!"
+                            echo "Food Delivery application is healthy"
                             exit 0
                         fi
 
@@ -163,7 +176,7 @@ PY
         }
 
         failure {
-            echo 'CI/CD pipeline failed. Check the Jenkins console output.'
+            echo 'CI/CD pipeline failed. Check Jenkins console output.'
         }
 
         always {
