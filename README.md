@@ -22,3 +22,5 @@ bun run test     # unit tests (money, cuisine, order rules)
 - Money is INR in integer paise (`*_paise` columns); show it only with `formatINR` from `src/lib/money.ts`.
 - Orders are created and moved only by the `place_order` and `update_order_status` database functions.
 - Database changes live in `drizzle/migrations/`; demo data is in the first migration.
+
+
